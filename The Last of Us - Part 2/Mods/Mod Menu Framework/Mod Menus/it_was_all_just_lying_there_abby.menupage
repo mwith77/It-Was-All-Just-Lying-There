@@ -1,0 +1,3782 @@
+DefineMenuPage: [IT WAS ALL JUST LYING THERE: ABBY]
+ConfigurationFile: [It Was All Just Lying There\it_was_all_just_lying_there.ini]
+Formula:	[
+				range(type, unit, k, above) = LET(
+				    count, SETTING(CONCAT("abbyBands.abbyCount", type)),
+				    top,   SETTING(CONCAT("abbyBands.abbyBand", k, "Size", type)),
+				    below, IF(k = 1, 0, SETTING(CONCAT("abbyBands.abbyBand", k - 1, "Size", type))),
+				    IFS(count = 1,          "any amount",
+				        k >= count,         CONCAT(above, " ", FRACTION(below)),
+				        below + unit = top, CONCAT(FRACTION(top), IF(unit = 1, " only", "")),
+				        True,               CONCAT(FRACTION(below + unit), " to ", FRACTION(top))))
+			]
+Content:	{
+				{	ItemType: [Submenu]
+					SubmenuTitle: [CRAFTING MATERIALS]
+					BlockId: [crafting-materials]
+					Content:	{
+									{	ItemType: [Submenu]
+										SubmenuTitle: [CARRY CAPACITY]
+										PageType: [Fullscreen-With-Tabs]
+										FollowTabs: [True]
+										Content:	{
+														{	ItemType: [Tab]
+															TabTitle: [ELLIE]
+															TabContentFile: [it_was_all_just_lying_there_ellie.menupage]
+															TabContentBlock: [crafting-materials-carry-capacity]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [ABBY]
+															TabContentFile: [it_was_all_just_lying_there_abby.menupage]
+															TabContentBlock: [crafting-materials-carry-capacity]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [NO RETURN]
+															TabContentFile: [it_was_all_just_lying_there_no_return.menupage]
+															TabContentBlock: [crafting-materials-carry-capacity]
+														}
+													}
+									}
+									{	ItemType: [Submenu]
+										SubmenuTitle: [MULTIPLIER RANGES]
+										PageType: [Fullscreen-With-Tabs]
+										FollowTabs: [True]
+										Content:	{
+														{	ItemType: [Tab]
+															TabTitle: [ELLIE]
+															TabContentFile: [it_was_all_just_lying_there_ellie.menupage]
+															TabContentBlock: [crafting-materials-multiplier-ranges]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [ABBY]
+															TabContentFile: [it_was_all_just_lying_there_abby.menupage]
+															TabContentBlock: [crafting-materials-multiplier-ranges]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [NO RETURN]
+															TabContentFile: [it_was_all_just_lying_there_no_return.menupage]
+															TabContentBlock: [crafting-materials-multiplier-ranges]
+														}
+													}
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Presets]
+										Section: [abbyMultipliers]
+										ControlType: [Preset]
+										PresetID: [lyingabbycraftingmaterials]
+										PresetNames: ["Scarce", "Balanced", "Bloater"]
+										PresetDefault: [Default]
+										PresetCustomText: [Custom]
+										ControlDescription:	[
+																Presets for players that prefer not to adjust lots of settings.
+																
+																Scarce: Pickups are randomised to have as little as 10% of the vanilla amount. All crafting material pickups will always have at least 0.25 items.
+																
+																Balanced: Pickups are randomised with up to double their vanilla amount. All crafting material pickups will always hold at least their vanilla amount.
+																
+																Bloater: Pickups randomly hold up to 5 times their vanilla amount. All crafting material pickups will always hold at least their vanilla amount.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Randomise Pickup Sizes]
+										Section: [abbyMultipliers]
+										SettingName: [abbyRandomiseCraftingMaterials]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingabbycraftingmaterials]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDescription:	[
+																Apply randomisation to the multiplied amount. A crafting material whose multiplier is off is not randomised.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Global Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplyAllCraftingMaterials]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingabbycraftingmaterials]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Global multiplier for crafting materials. Individual Multipliers apply when disabled.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandAllCraftingMaterials]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountCraftingMaterials]
+										SelectorLabel: [range("CraftingMaterials", 0.25, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllCraftingMaterials = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandAllCraftingMaterials, "AllCraftingMaterials")]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbycraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlDependency: [abbyMultiplyAllCraftingMaterials = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What every crafting material pickup holding ", range("CraftingMaterials", 0.25, abbyBandAllCraftingMaterials, "more than"), " is multiplied by. The result is rounded to the nearest quarter.")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 2 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand2AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbycraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 3 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand3AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbycraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 4 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand4AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbycraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 5 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand5AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbycraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 6 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand6AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbycraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 7 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand7AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbycraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 8 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand8AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbycraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 9 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand9AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbycraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 10 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand10AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbycraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 10]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Alcohol Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplyAlcohol]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what an alcohol pickup holds. Off leaves every alcohol pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Alcohol Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandAlcohol]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountCraftingMaterials]
+										SelectorLabel: [range("CraftingMaterials", 0.25, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAlcohol = 1 AND abbyMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Alcohol Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Alcohol Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandAlcohol, "Alcohol")]
+										DefaultValue: [1.0]
+										ControlDependency: [abbyMultiplyAlcohol = 1 AND abbyMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Alcohol Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What an alcohol pickup holding ", range("CraftingMaterials", 0.25, abbyBandAlcohol, "more than"), " is multiplied by. The result is rounded to the nearest quarter.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Binding Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplyBinding]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a binding pickup holds. Off leaves every binding pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Binding Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandBinding]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountCraftingMaterials]
+										SelectorLabel: [range("CraftingMaterials", 0.25, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyBinding = 1 AND abbyMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Binding Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Binding Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandBinding, "Binding")]
+										DefaultValue: [1.0]
+										ControlDependency: [abbyMultiplyBinding = 1 AND abbyMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Binding Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a binding pickup holding ", range("CraftingMaterials", 0.25, abbyBandBinding, "more than"), " is multiplied by. The result is rounded to the nearest quarter.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Blade Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplyBlade]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a blade pickup holds. Off leaves every blade pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Blade Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandBlade]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountCraftingMaterials]
+										SelectorLabel: [range("CraftingMaterials", 0.25, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyBlade = 1 AND abbyMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Blade Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Blade Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandBlade, "Blade")]
+										DefaultValue: [1.0]
+										ControlDependency: [abbyMultiplyBlade = 1 AND abbyMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Blade Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a blade pickup holding ", range("CraftingMaterials", 0.25, abbyBandBlade, "more than"), " is multiplied by. The result is rounded to the nearest quarter.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Canister Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplyCanister]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a canister pickup holds. Off leaves every canister pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Canister Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandCanister]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountCraftingMaterials]
+										SelectorLabel: [range("CraftingMaterials", 0.25, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyCanister = 1 AND abbyMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Canister Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Canister Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandCanister, "Canister")]
+										DefaultValue: [1.0]
+										ControlDependency: [abbyMultiplyCanister = 1 AND abbyMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Canister Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a canister pickup holding ", range("CraftingMaterials", 0.25, abbyBandCanister, "more than"), " is multiplied by. The result is rounded to the nearest quarter.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Explosive Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplyExplosive]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what an explosive pickup holds. Off leaves every explosive pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Explosive Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandExplosive]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountCraftingMaterials]
+										SelectorLabel: [range("CraftingMaterials", 0.25, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyExplosive = 1 AND abbyMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Explosive Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Explosive Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandExplosive, "Explosive")]
+										DefaultValue: [1.0]
+										ControlDependency: [abbyMultiplyExplosive = 1 AND abbyMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Explosive Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What an explosive pickup holding ", range("CraftingMaterials", 0.25, abbyBandExplosive, "more than"), " is multiplied by. The result is rounded to the nearest quarter.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Rag Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplyRag]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a rag pickup holds. Off leaves every rag pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Rag Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandRag]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountCraftingMaterials]
+										SelectorLabel: [range("CraftingMaterials", 0.25, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyRag = 1 AND abbyMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Rag Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Rag Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandRag, "Rag")]
+										DefaultValue: [1.0]
+										ControlDependency: [abbyMultiplyRag = 1 AND abbyMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Rag Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a rag pickup holding ", range("CraftingMaterials", 0.25, abbyBandRag, "more than"), " is multiplied by. The result is rounded to the nearest quarter.")
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [CARRY CAPACITY]
+					BlockId: [crafting-materials-carry-capacity]
+					Content:	{
+									{	ItemType: [Control]
+										ControlTitle: [Presets]
+										Section: [abbyCarryLimits]
+										ControlType: [Preset]
+										PresetID: [lyingabbycraftingmaterialscapacity]
+										PresetNames: ["Light Traveller", "Balanced", "Apostate"]
+										PresetDefault: [Default]
+										PresetCustomText: [Custom]
+										ControlDescription:	[
+																Presets for players that prefer not to adjust lots of settings.
+																
+																Light Traveller: Only carry 1 of each crafting material.
+																
+																Balanced: Crafting material carry limits are doubled.
+																
+																Apostate: Hold up to 40 of any crafting material.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Global Carry Limit]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitAllCraftingMaterials]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingabbycraftingmaterialscapacity]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Global carry limit for crafting materials. Individual carry limits apply when disabled.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Carry Limit]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitAmountAllCraftingMaterials]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [2499]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										PresetControlID: [lyingabbycraftingmaterialscapacity]
+										PresetValue: [(0, 3), (1, 1), (2, 6), (3, 40)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllCraftingMaterials = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many whole crafting materials of each type the player may hold. Default is 3.
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Alcohol]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitAlcohol]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [2499]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many whole alcohol items the player may hold. Default is 3.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Binding]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitBinding]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [2499]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many whole binding items the player may hold. Default is 3.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Blade]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitBlade]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [2499]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many whole blade items the player may hold. Default is 3.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Canister]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitCanister]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [2499]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many whole canister items the player may hold. Default is 3.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Explosive]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitExplosive]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [2499]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many whole explosive items the player may hold. Default is 3.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Rag]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitRag]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [2499]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many whole rag items the player may hold. Default is 3.
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [MULTIPLIER RANGES]
+					BlockId: [crafting-materials-multiplier-ranges]
+					Content:	{
+									{	ItemType: [Control]
+										ControlTitle: [Number of Ranges]
+										Section: [abbyBands]
+										SettingName: [abbyCountCraftingMaterials]
+										ControlType: [Selector]
+										SelectorValues: ["Off" = 1, "2" = 2, "3" = 3, "4" = 4, "5" = 5, "6" = 6, "7" = 7, "8" = 8, "9" = 9, "10" = 10]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																How many ranges crafting material pickups are divided into by the amount they hold. Each range has its own multiplier. Off uses one multiplier for every amount.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 1 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand1SizeCraftingMaterials]
+										ControlType: [Slider]
+										SliderMinValue: [0.25]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [0.25]
+										DefaultValue: [0.25]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 1]
+										ControlDescription:	[
+																CONCAT("Range 1 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 1, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 2 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand2SizeCraftingMaterials]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand1SizeCraftingMaterials)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [0.25]
+										DefaultValue: [0.5]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 2]
+										ControlDescription:	[
+																CONCAT("Range 2 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 2, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 3 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand3SizeCraftingMaterials]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand2SizeCraftingMaterials)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [0.25]
+										DefaultValue: [0.75]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 3]
+										ControlDescription:	[
+																CONCAT("Range 3 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 3, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 4 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand4SizeCraftingMaterials]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand3SizeCraftingMaterials)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [0.25]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 4]
+										ControlDescription:	[
+																CONCAT("Range 4 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 4, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 5 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand5SizeCraftingMaterials]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand4SizeCraftingMaterials)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [0.25]
+										DefaultValue: [1.25]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 5]
+										ControlDescription:	[
+																CONCAT("Range 5 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 5, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 6 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand6SizeCraftingMaterials]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand5SizeCraftingMaterials)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [0.25]
+										DefaultValue: [1.5]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 6]
+										ControlDescription:	[
+																CONCAT("Range 6 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 6, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 7 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand7SizeCraftingMaterials]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand6SizeCraftingMaterials)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [0.25]
+										DefaultValue: [1.75]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 7]
+										ControlDescription:	[
+																CONCAT("Range 7 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 7, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 8 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand8SizeCraftingMaterials]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand7SizeCraftingMaterials)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [0.25]
+										DefaultValue: [2]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 8]
+										ControlDescription:	[
+																CONCAT("Range 8 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 8, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 9 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand9SizeCraftingMaterials]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand8SizeCraftingMaterials)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [0.25]
+										DefaultValue: [2.25]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountCraftingMaterials > 9]
+										ControlDescription:	[
+																CONCAT("Range 9 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 9, "more than"), ".")
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [AMMO]
+					BlockId: [ammo]
+					Content:	{
+									{	ItemType: [Submenu]
+										SubmenuTitle: [CARRY CAPACITY]
+										PageType: [Fullscreen-With-Tabs]
+										FollowTabs: [True]
+										Content:	{
+														{	ItemType: [Tab]
+															TabTitle: [ELLIE]
+															TabContentFile: [it_was_all_just_lying_there_ellie.menupage]
+															TabContentBlock: [ammo-carry-capacity]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [ABBY]
+															TabContentFile: [it_was_all_just_lying_there_abby.menupage]
+															TabContentBlock: [ammo-carry-capacity]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [NO RETURN]
+															TabContentFile: [it_was_all_just_lying_there_no_return.menupage]
+															TabContentBlock: [ammo-carry-capacity]
+														}
+													}
+									}
+									{	ItemType: [Submenu]
+										SubmenuTitle: [MULTIPLIER RANGES]
+										PageType: [Fullscreen-With-Tabs]
+										FollowTabs: [True]
+										Content:	{
+														{	ItemType: [Tab]
+															TabTitle: [ELLIE]
+															TabContentFile: [it_was_all_just_lying_there_ellie.menupage]
+															TabContentBlock: [ammo-multiplier-ranges]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [ABBY]
+															TabContentFile: [it_was_all_just_lying_there_abby.menupage]
+															TabContentBlock: [ammo-multiplier-ranges]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [NO RETURN]
+															TabContentFile: [it_was_all_just_lying_there_no_return.menupage]
+															TabContentBlock: [ammo-multiplier-ranges]
+														}
+													}
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Presets]
+										Section: [abbyMultipliers]
+										ControlType: [Preset]
+										PresetID: [lyingabbyammo]
+										PresetNames: ["Scarce", "Balanced", "Wolf"]
+										PresetDefault: [Default]
+										PresetCustomText: [Custom]
+										ControlDescription:	[
+																Presets for players that prefer not to adjust lots of settings.
+																
+																Scarce: Ammo pickups are randomised to have as little as 10% of the vanilla amount. All ammo pickups will always have at least 1 round.
+																
+																Balanced: Ammo pickups are randomised with up to double their vanilla amount. All ammo pickups will always hold at least their vanilla amount.
+																
+																Wolf: Ammo pickups randomly hold up to 5 times their vanilla amount. All ammo pickups will always hold at least their vanilla amount.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Randomise Pickup Sizes]
+										Section: [abbyMultipliers]
+										SettingName: [abbyRandomiseAmmo]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingabbyammo]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDescription:	[
+																Apply randomisation to the multiplied amount. Ammunition whose multiplier is off is not randomised.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Global Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplyAllAmmo]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingabbyammo]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Global multiplier for ammunition. Individual Multipliers apply when disabled.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandAllAmmo]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllAmmo = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandAllAmmo, "AllAmmo")]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbyammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlDependency: [abbyMultiplyAllAmmo = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What every ammunition pickup holding ", range("Ammo", 1, abbyBandAllAmmo, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 2 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand2AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbyammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 3 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand3AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbyammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 4 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand4AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbyammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 5 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand5AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbyammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 6 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand6AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbyammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 7 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand7AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbyammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 8 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand8AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbyammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 9 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand9AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbyammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 10 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand10AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbyammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountAmmo > 10]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Military Pistol Ammo Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplyAmmoPistol]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a military pistol ammo pickup holds. Off leaves every military pistol ammo pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Military Pistol Ammo Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandAmmoPistol]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAmmoPistol = 1 AND abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Military Pistol Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Military Pistol Ammo Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandAmmoPistol, "AmmoPistol")]
+										DefaultValue: [1.0]
+										ControlDependency: [abbyMultiplyAmmoPistol = 1 AND abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Military Pistol Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a military pistol ammo pickup holding ", range("Ammo", 1, abbyBandAmmoPistol, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Hunting Pistol Ammo Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplyAmmoXcaliber]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a hunting pistol ammo pickup holds. Off leaves every hunting pistol ammo pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Hunting Pistol Ammo Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandAmmoXcaliber]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAmmoXcaliber = 1 AND abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Hunting Pistol Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Hunting Pistol Ammo Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandAmmoXcaliber, "AmmoXcaliber")]
+										DefaultValue: [1.0]
+										ControlDependency: [abbyMultiplyAmmoXcaliber = 1 AND abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Hunting Pistol Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a hunting pistol ammo pickup holding ", range("Ammo", 1, abbyBandAmmoXcaliber, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Semi-Auto Rifle Ammo Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplyAmmoRifleVepr]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a semi-auto rifle ammo pickup holds. Off leaves every semi-auto rifle ammo pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Semi-Auto Rifle Ammo Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandAmmoRifleVepr]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAmmoRifleVepr = 1 AND abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Semi-Auto Rifle Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Semi-Auto Rifle Ammo Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandAmmoRifleVepr, "AmmoRifleVepr")]
+										DefaultValue: [1.0]
+										ControlDependency: [abbyMultiplyAmmoRifleVepr = 1 AND abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Semi-Auto Rifle Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a semi-auto rifle ammo pickup holding ", range("Ammo", 1, abbyBandAmmoRifleVepr, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Double Barrel Shotgun Shells Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplyAmmoShotgunBaserri]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a double barrel shotgun shells pickup holds. Off leaves every double barrel shotgun shells pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Double Barrel Shotgun Shells Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandAmmoShotgunBaserri]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAmmoShotgunBaserri = 1 AND abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Double Barrel Shotgun Shells Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Double Barrel Shotgun Shells Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandAmmoShotgunBaserri, "AmmoShotgunBaserri")]
+										DefaultValue: [1.0]
+										ControlDependency: [abbyMultiplyAmmoShotgunBaserri = 1 AND abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Double Barrel Shotgun Shells Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a double barrel shotgun shells pickup holding ", range("Ammo", 1, abbyBandAmmoShotgunBaserri, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Incendiary Shells Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplyAmmoShotgunDragonsBreath]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what an incendiary shells pickup holds. Off leaves every incendiary shells pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Incendiary Shells Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandAmmoShotgunDragonsBreath]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAmmoShotgunDragonsBreath = 1 AND abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Incendiary Shells Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Incendiary Shells Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandAmmoShotgunDragonsBreath, "AmmoShotgunDragonsBreath")]
+										DefaultValue: [1.0]
+										ControlDependency: [abbyMultiplyAmmoShotgunDragonsBreath = 1 AND abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Incendiary Shells Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What an incendiary shells pickup holding ", range("Ammo", 1, abbyBandAmmoShotgunDragonsBreath, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Crossbow Bolts Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplyAmmoCrossbow]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a crossbow bolts pickup holds. Off leaves every crossbow bolts pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Crossbow Bolts Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandAmmoCrossbow]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAmmoCrossbow = 1 AND abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Crossbow Bolts Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Crossbow Bolts Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandAmmoCrossbow, "AmmoCrossbow")]
+										DefaultValue: [1.0]
+										ControlDependency: [abbyMultiplyAmmoCrossbow = 1 AND abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Crossbow Bolts Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a crossbow bolts pickup holding ", range("Ammo", 1, abbyBandAmmoCrossbow, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Flamethrower Fuel Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplyAmmoFlamethrower]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a flamethrower fuel pickup holds. Off leaves every flamethrower fuel pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Flamethrower Fuel Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandAmmoFlamethrower]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAmmoFlamethrower = 1 AND abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Flamethrower Fuel Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Flamethrower Fuel Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandAmmoFlamethrower, "AmmoFlamethrower")]
+										DefaultValue: [1.0]
+										ControlDependency: [abbyMultiplyAmmoFlamethrower = 1 AND abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Flamethrower Fuel Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a flamethrower fuel pickup holding ", range("Ammo", 1, abbyBandAmmoFlamethrower, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Heading]
+										HeadingTitle: [Santa Barbara]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Double Barrel Shotgun Shells Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplySantaBarbaraAmmoShotgun]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a double barrel shotgun shells pickup holds in Santa Barbara. Off leaves every double barrel shotgun shells pickup there as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Double Barrel Shotgun Shells Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandSantaBarbaraAmmoShotgun]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplySantaBarbaraAmmoShotgun = 1 AND abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Double Barrel Shotgun Shells Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Double Barrel Shotgun Shells Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandSantaBarbaraAmmoShotgun, "SantaBarbaraAmmoShotgun")]
+										DefaultValue: [1.0]
+										ControlDependency: [abbyMultiplySantaBarbaraAmmoShotgun = 1 AND abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Double Barrel Shotgun Shells Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a double barrel shotgun shells pickup in Santa Barbara holding ", range("Ammo", 1, abbyBandSantaBarbaraAmmoShotgun, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Revolver Ammo Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplySantaBarbaraAmmoXcaliber]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a revolver ammo pickup holds in Santa Barbara. Off leaves every revolver ammo pickup there as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Revolver Ammo Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandSantaBarbaraAmmoXcaliber]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplySantaBarbaraAmmoXcaliber = 1 AND abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Revolver Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Revolver Ammo Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandSantaBarbaraAmmoXcaliber, "SantaBarbaraAmmoXcaliber")]
+										DefaultValue: [1.0]
+										ControlDependency: [abbyMultiplySantaBarbaraAmmoXcaliber = 1 AND abbyMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Revolver Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a revolver ammo pickup in Santa Barbara holding ", range("Ammo", 1, abbyBandSantaBarbaraAmmoXcaliber, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [CARRY CAPACITY]
+					BlockId: [ammo-carry-capacity]
+					Content:	{
+									{	ItemType: [Control]
+										ControlTitle: [Presets]
+										Section: [abbyCarryLimits]
+										ControlType: [Preset]
+										PresetID: [lyingabbyammocapacity]
+										PresetNames: ["Light Traveller", "Balanced", "Payback"]
+										PresetDefault: [Default]
+										PresetCustomText: [Custom]
+										ControlDescription:	[
+																Presets for players that prefer not to adjust lots of settings.
+																
+																Light Traveller: Only carry 3 extra rounds for each weapon.
+																
+																Balanced: Carry an extra clip for every weapon, and weapons have larger capacities.
+																
+																Payback: Carry up to 400 rounds for every weapon, and weapon capacities are set to maximum.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Global Carry Limit]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitAllAmmo]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(0, 0), (1, 1), (2, 0), (3, 1)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Global carry limit for ammunition. Individual carry limits apply when disabled.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Carry Limit]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitAmountAllAmmo]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [100]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(0, 100), (1, 3), (3, 400)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllAmmo = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How much ammunition of each type the player may hold, whatever upgrades are owned. Default is 100.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Change Weapon Capacities]
+										Section: [abbyMagazines]
+										SettingName: [abbyChangeMagazines]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(0, 0), (1, 0), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Sets each weapon's capacity (the shots it holds before requiring a reload) and what each level of its capacity upgrade adds. Off uses the game's default capacity.
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Military Pistol Ammo]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitAmmoPistol]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [16]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(0, 16), (2, 26)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How much <b>Military Pistol</b> ammo the player may hold. Default is 16.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Military Pistol Magazine]
+										Section: [abbyMagazines]
+										SettingName: [abbyMagazinePistolGlock]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [6]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(2, 8), (3, 50)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyChangeMagazines = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many rounds in the <b>Military Pistol</b> magazine, without a capacity upgrade. Default is 6.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Military Pistol Upgrade Capacity]
+										Section: [abbyMagazines]
+										SettingName: [abbyMagazineAddPistolGlock]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [20]
+										SliderStepSize: [1]
+										DefaultValue: [4]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(2, 5), (3, 20)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyChangeMagazines = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many rounds a capacity upgrade adds to the magazine. Default is 4.
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Hunting Pistol Ammo]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitAmmoXcaliber]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [8]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(0, 8), (2, 10)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How much <b>Hunting Pistol</b> ammo the player may hold. Default is 8.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Craft More Hunting Pistol Ammo Upgrade Capacity]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyBonusAmmoXcaliber]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [200]
+										SliderStepSize: [1]
+										DefaultValue: [0]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(0, 0), (1, 0), (2, 2), (3, 0)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How much extra <b>Hunting Pistol Ammo</b> the player may hold once <b>Craft More Hunting Pistol Ammo</b> is owned. Default is 0.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Hunting Pistol Capacity]
+										Section: [abbyMagazines]
+										SettingName: [abbyMagazinePistolXcaliber]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [1]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(2, 2), (3, 50)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyChangeMagazines = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many rounds the <b>Hunting Pistol</b> holds before a reload. Default is 1.
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Semi-Auto Rifle Ammo]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitAmmoRifleVepr]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [18]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(0, 18), (2, 30)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How much <b>Semi-Auto Rifle</b> ammo the player may hold. Default is 18.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Semi-Auto Rifle Magazine]
+										Section: [abbyMagazines]
+										SettingName: [abbyMagazineRifleVepr]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [9]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(2, 12), (3, 50)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyChangeMagazines = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many rounds in the <b>Semi-Auto Rifle</b> magazine, without a capacity upgrade. Default is 9.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Semi-Auto Rifle Upgrade Capacity]
+										Section: [abbyMagazines]
+										SettingName: [abbyMagazineAddRifleVepr]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [20]
+										SliderStepSize: [1]
+										DefaultValue: [3]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(2, 4), (3, 20)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyChangeMagazines = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many rounds a capacity upgrade adds to the magazine. Default is 3.
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Double Barrel Shotgun Shells]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitAmmoShotgunBaserri]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [8]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(0, 8), (2, 10)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many <b>Double Barrel Shotgun</b> shells the player may hold. Default is 8.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Double Barrel Shotgun Capacity]
+										Section: [abbyMagazines]
+										SettingName: [abbyMagazineShotgunBaserriOverUnder]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [2]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(2, 3), (3, 50)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyChangeMagazines = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many shells the <b>Double Barrel Shotgun</b> holds before a reload. Default is 2.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Incendiary Shells]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitAmmoShotgunDragonsBreath]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [4]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(0, 4), (2, 6)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many <b>Incendiary Shells</b> the player may hold. Default is 4.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Craft More Incendiary Shells Upgrade Capacity]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyBonusAmmoShotgunDragonsBreath]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [200]
+										SliderStepSize: [1]
+										DefaultValue: [2]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(0, 2), (1, 1), (2, 3), (3, 2)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many extra <b>Incendiary Shells</b> the player may hold once <b>Craft More Incendiary Shells</b> is owned. Default is 2.
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Crossbow Bolts]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitAmmoCrossbow]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [6]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(0, 6), (2, 10)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many <b>Crossbow Bolts</b> the player may hold. Default is 6.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Crossbow Capacity]
+										Section: [abbyMagazines]
+										SettingName: [abbyMagazineCrossbow]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [1]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(2, 2), (3, 50)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyChangeMagazines = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many bolts the <b>Crossbow</b> holds before a reload, without a capacity upgrade. Default is 1.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Crossbow Upgrade Capacity]
+										Section: [abbyMagazines]
+										SettingName: [abbyMagazineAddCrossbow]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [20]
+										SliderStepSize: [1]
+										DefaultValue: [4]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(2, 5), (3, 20)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyChangeMagazines = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many bolts the <b>Crossbow</b> upgrade adds to the capacity. Default is 4.
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Flamethrower Fuel]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitAmmoFlamethrower]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [100]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(0, 100), (2, 200)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How much <b>Flamethrower</b> fuel the player may hold. Default is 100.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Flamethrower Fuel Tank]
+										Section: [abbyMagazines]
+										SettingName: [abbyMagazineFlamethrower]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [100]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(2, 125), (3, 500)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyChangeMagazines = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How much fuel the <b>Flamethrower</b> fuel tank holds. Default is 100.
+															]
+									}
+									{	ItemType: [Heading]
+										HeadingTitle: [Santa Barbara]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Double Barrel Shotgun Shells]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitSantaBarbaraAmmoShotgun]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [8]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(0, 8), (2, 10)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many <b>Double Barrel Shotgun</b> shells the player may hold in Santa Barbara. Default is 8.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Double Barrel Shotgun Capacity]
+										Section: [abbyMagazines]
+										SettingName: [abbyMagazineShotgunDblBarrelAbby]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [2]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(2, 3), (3, 50)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyChangeMagazines = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many shells the <b>Double Barrel Shotgun</b> holds before a reload in Santa Barbara. Default is 2.
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Revolver Ammo]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitSantaBarbaraAmmoXcaliber]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [8]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(0, 8), (2, 14)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How much <b>Revolver</b> ammo the player may hold in Santa Barbara. Default is 8.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Revolver Cylinder]
+										Section: [abbyMagazines]
+										SettingName: [abbyMagazinePistolRevolverOwenPlayer]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [6]
+										PresetControlID: [lyingabbyammocapacity]
+										PresetValue: [(2, 8), (3, 50)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyChangeMagazines = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many rounds in the <b>Revolver</b> cylinder in Santa Barbara. Default is 6.
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [MULTIPLIER RANGES]
+					BlockId: [ammo-multiplier-ranges]
+					Content:	{
+									{	ItemType: [Control]
+										ControlTitle: [Number of Ranges]
+										Section: [abbyBands]
+										SettingName: [abbyCountAmmo]
+										ControlType: [Selector]
+										SelectorValues: ["Off" = 1, "2" = 2, "3" = 3, "4" = 4, "5" = 5, "6" = 6, "7" = 7, "8" = 8, "9" = 9, "10" = 10]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																How many ranges ammunition pickups are divided into by the amount they hold. Each range has its own multiplier. Off uses one multiplier for every amount.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 1 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand1SizeAmmo]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountAmmo > 1]
+										ControlDescription:	[
+																CONCAT("Range 1 covers ammunition pickups holding ", range("Ammo", 1, 1, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 2 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand2SizeAmmo]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand1SizeAmmo)]
+										SliderMaxValue: [500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [2]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountAmmo > 2]
+										ControlDescription:	[
+																CONCAT("Range 2 covers ammunition pickups holding ", range("Ammo", 1, 2, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 3 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand3SizeAmmo]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand2SizeAmmo)]
+										SliderMaxValue: [500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountAmmo > 3]
+										ControlDescription:	[
+																CONCAT("Range 3 covers ammunition pickups holding ", range("Ammo", 1, 3, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 4 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand4SizeAmmo]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand3SizeAmmo)]
+										SliderMaxValue: [500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [4]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountAmmo > 4]
+										ControlDescription:	[
+																CONCAT("Range 4 covers ammunition pickups holding ", range("Ammo", 1, 4, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 5 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand5SizeAmmo]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand4SizeAmmo)]
+										SliderMaxValue: [500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [5]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountAmmo > 5]
+										ControlDescription:	[
+																CONCAT("Range 5 covers ammunition pickups holding ", range("Ammo", 1, 5, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 6 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand6SizeAmmo]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand5SizeAmmo)]
+										SliderMaxValue: [500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [6]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountAmmo > 6]
+										ControlDescription:	[
+																CONCAT("Range 6 covers ammunition pickups holding ", range("Ammo", 1, 6, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 7 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand7SizeAmmo]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand6SizeAmmo)]
+										SliderMaxValue: [500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [7]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountAmmo > 7]
+										ControlDescription:	[
+																CONCAT("Range 7 covers ammunition pickups holding ", range("Ammo", 1, 7, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 8 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand8SizeAmmo]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand7SizeAmmo)]
+										SliderMaxValue: [500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [8]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountAmmo > 8]
+										ControlDescription:	[
+																CONCAT("Range 8 covers ammunition pickups holding ", range("Ammo", 1, 8, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 9 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand9SizeAmmo]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand8SizeAmmo)]
+										SliderMaxValue: [500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [9]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountAmmo > 9]
+										ControlDescription:	[
+																CONCAT("Range 9 covers ammunition pickups holding ", range("Ammo", 1, 9, "more than"), ".")
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [ITEMS]
+					BlockId: [items]
+					Content:	{
+									{	ItemType: [Submenu]
+										SubmenuTitle: [CARRY CAPACITY]
+										PageType: [Fullscreen-With-Tabs]
+										FollowTabs: [True]
+										Content:	{
+														{	ItemType: [Tab]
+															TabTitle: [ELLIE]
+															TabContentFile: [it_was_all_just_lying_there_ellie.menupage]
+															TabContentBlock: [items-carry-capacity]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [ABBY]
+															TabContentFile: [it_was_all_just_lying_there_abby.menupage]
+															TabContentBlock: [items-carry-capacity]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [NO RETURN]
+															TabContentFile: [it_was_all_just_lying_there_no_return.menupage]
+															TabContentBlock: [items-carry-capacity]
+														}
+													}
+									}
+									{	ItemType: [Submenu]
+										SubmenuTitle: [MULTIPLIER RANGES]
+										PageType: [Fullscreen-With-Tabs]
+										FollowTabs: [True]
+										Content:	{
+														{	ItemType: [Tab]
+															TabTitle: [ELLIE]
+															TabContentFile: [it_was_all_just_lying_there_ellie.menupage]
+															TabContentBlock: [items-multiplier-ranges]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [ABBY]
+															TabContentFile: [it_was_all_just_lying_there_abby.menupage]
+															TabContentBlock: [items-multiplier-ranges]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [NO RETURN]
+															TabContentFile: [it_was_all_just_lying_there_no_return.menupage]
+															TabContentBlock: [items-multiplier-ranges]
+														}
+													}
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Presets]
+										Section: [abbyMultipliers]
+										ControlType: [Preset]
+										PresetID: [lyingabbyitems]
+										PresetNames: ["Scarce", "Balanced", "Patrol"]
+										PresetDefault: [Default]
+										PresetCustomText: [Custom]
+										ControlDescription:	[
+																Presets for players that prefer not to adjust lots of settings.
+																
+																Scarce: Item pickups are randomised to have as little as 10% of the vanilla amount. All item pickups will always have at least 1 item.
+																
+																Balanced: Item pickups are randomised with up to double their vanilla amount. All item pickups will always hold at least their vanilla amount.
+																
+																Patrol: Item pickups randomly hold up to 5 times their vanilla amount. All item pickups will always hold at least their vanilla amount.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Randomise Pickup Sizes]
+										Section: [abbyMultipliers]
+										SettingName: [abbyRandomiseItems]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingabbyitems]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDescription:	[
+																Apply randomisation to the multiplied amount. An item whose multiplier is off is not randomised.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Global Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplyAllItems]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingabbyitems]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Global multiplier for items. Individual Multipliers apply when disabled.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandAllItems]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountItems]
+										SelectorLabel: [range("Items", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllItems = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountItems > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandAllItems, "AllItems")]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbyitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlDependency: [abbyMultiplyAllItems = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What every item pickup holding ", range("Items", 1, abbyBandAllItems, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 2 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand2AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbyitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 3 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand3AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbyitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 4 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand4AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbyitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 5 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand5AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbyitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 6 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand6AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbyitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 7 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand7AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbyitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 8 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand8AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbyitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 9 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand9AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbyitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 10 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand10AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbyitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountItems > 10]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Health Kit Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplyHealthKit]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a health kit pickup holds. Off leaves every health kit pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Health Kit Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandHealthKit]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountItems]
+										SelectorLabel: [range("Items", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyHealthKit = 1 AND abbyMultiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Health Kit Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountItems > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Health Kit Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandHealthKit, "HealthKit")]
+										DefaultValue: [1.0]
+										ControlDependency: [abbyMultiplyHealthKit = 1 AND abbyMultiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Health Kit Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a health kit pickup holding ", range("Items", 1, abbyBandHealthKit, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Pipe Bomb Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplyPipeBomb]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a pipe bomb pickup holds. Off leaves every pipe bomb pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Pipe Bomb Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandPipeBomb]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountItems]
+										SelectorLabel: [range("Items", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyPipeBomb = 1 AND abbyMultiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Pipe Bomb Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountItems > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Pipe Bomb Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandPipeBomb, "PipeBomb")]
+										DefaultValue: [1.0]
+										ControlDependency: [abbyMultiplyPipeBomb = 1 AND abbyMultiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Pipe Bomb Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a pipe bomb pickup holding ", range("Items", 1, abbyBandPipeBomb, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Shiv Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplyShiv]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a shiv pickup holds. Off leaves every shiv pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Shiv Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandShiv]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountItems]
+										SelectorLabel: [range("Items", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyShiv = 1 AND abbyMultiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Shiv Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountItems > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Shiv Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandShiv, "Shiv")]
+										DefaultValue: [1.0]
+										ControlDependency: [abbyMultiplyShiv = 1 AND abbyMultiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Shiv Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a shiv pickup holding ", range("Items", 1, abbyBandShiv, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [CARRY CAPACITY]
+					BlockId: [items-carry-capacity]
+					Content:	{
+									{	ItemType: [Control]
+										ControlTitle: [Presets]
+										Section: [abbyCarryLimits]
+										ControlType: [Preset]
+										PresetID: [lyingabbyitemscapacity]
+										PresetNames: ["Light Traveller", "Balanced", "FOB"]
+										PresetDefault: [Default]
+										PresetCustomText: [Custom]
+										ControlDescription:	[
+																Presets for players that prefer not to adjust lots of settings.
+																
+																Light Traveller: Only carry 1 of each item.
+																
+																Balanced: Item carry limits are doubled.
+																
+																FOB: Hold up to 100 of any item.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Global Carry Limit]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitAllItems]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingabbyitemscapacity]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Global carry limit for items. Individual carry limits apply when disabled.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Carry Limit]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitAmountAllItems]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										PresetControlID: [lyingabbyitemscapacity]
+										PresetValue: [(0, 3), (1, 1), (2, 6), (3, 100)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllItems = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many items of each type the player may hold, whatever upgrades are owned. Default is 3.
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Health Kit]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitHealthKit]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many health kit the player may hold. Default is 3.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Pipe Bomb]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitPipeBomb]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [4]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many pipe bomb the player may hold. Default is 4.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Pipe Bomb Upgrade Bonus]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyBonusPipeBomb]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [50]
+										SliderStepSize: [1]
+										DefaultValue: [2]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many more pipe bombs the player may hold once Craft More Pipe Bombs is owned. Default is 2, as in the game.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Shiv]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitShiv]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [4]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many shiv the player may hold. Default is 4.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Shiv Upgrade Bonus]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyBonusShiv]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [50]
+										SliderStepSize: [1]
+										DefaultValue: [2]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many more shivs the player may hold once Craft More Shivs is owned. Default is 2, as in the game.
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [MULTIPLIER RANGES]
+					BlockId: [items-multiplier-ranges]
+					Content:	{
+									{	ItemType: [Control]
+										ControlTitle: [Number of Ranges]
+										Section: [abbyBands]
+										SettingName: [abbyCountItems]
+										ControlType: [Selector]
+										SelectorValues: ["Off" = 1, "2" = 2, "3" = 3, "4" = 4, "5" = 5, "6" = 6, "7" = 7, "8" = 8, "9" = 9, "10" = 10]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																How many ranges item pickups are divided into by the amount they hold. Each range has its own multiplier. Off uses one multiplier for every amount.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 1 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand1SizeItems]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountItems > 1]
+										ControlDescription:	[
+																CONCAT("Range 1 covers item pickups holding ", range("Items", 1, 1, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 2 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand2SizeItems]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand1SizeItems)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [2]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountItems > 2]
+										ControlDescription:	[
+																CONCAT("Range 2 covers item pickups holding ", range("Items", 1, 2, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 3 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand3SizeItems]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand2SizeItems)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountItems > 3]
+										ControlDescription:	[
+																CONCAT("Range 3 covers item pickups holding ", range("Items", 1, 3, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 4 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand4SizeItems]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand3SizeItems)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [4]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountItems > 4]
+										ControlDescription:	[
+																CONCAT("Range 4 covers item pickups holding ", range("Items", 1, 4, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 5 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand5SizeItems]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand4SizeItems)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [5]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountItems > 5]
+										ControlDescription:	[
+																CONCAT("Range 5 covers item pickups holding ", range("Items", 1, 5, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 6 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand6SizeItems]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand5SizeItems)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [6]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountItems > 6]
+										ControlDescription:	[
+																CONCAT("Range 6 covers item pickups holding ", range("Items", 1, 6, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 7 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand7SizeItems]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand6SizeItems)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [7]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountItems > 7]
+										ControlDescription:	[
+																CONCAT("Range 7 covers item pickups holding ", range("Items", 1, 7, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 8 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand8SizeItems]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand7SizeItems)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [8]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountItems > 8]
+										ControlDescription:	[
+																CONCAT("Range 8 covers item pickups holding ", range("Items", 1, 8, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 9 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand9SizeItems]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand8SizeItems)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [9]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountItems > 9]
+										ControlDescription:	[
+																CONCAT("Range 9 covers item pickups holding ", range("Items", 1, 9, "more than"), ".")
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [PARTS AND SUPPLEMENTS]
+					BlockId: [parts-and-supplements]
+					Content:	{
+									{	ItemType: [Submenu]
+										SubmenuTitle: [CARRY CAPACITY]
+										PageType: [Fullscreen-With-Tabs]
+										FollowTabs: [True]
+										Content:	{
+														{	ItemType: [Tab]
+															TabTitle: [ELLIE]
+															TabContentFile: [it_was_all_just_lying_there_ellie.menupage]
+															TabContentBlock: [parts-and-supplements-carry-capacity]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [ABBY]
+															TabContentFile: [it_was_all_just_lying_there_abby.menupage]
+															TabContentBlock: [parts-and-supplements-carry-capacity]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [NO RETURN]
+															TabContentFile: [it_was_all_just_lying_there_no_return.menupage]
+															TabContentBlock: [parts-and-supplements-carry-capacity]
+														}
+													}
+									}
+									{	ItemType: [Submenu]
+										SubmenuTitle: [MULTIPLIER RANGES]
+										PageType: [Fullscreen-With-Tabs]
+										FollowTabs: [True]
+										Content:	{
+														{	ItemType: [Tab]
+															TabTitle: [ELLIE]
+															TabContentFile: [it_was_all_just_lying_there_ellie.menupage]
+															TabContentBlock: [parts-and-supplements-multiplier-ranges]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [ABBY]
+															TabContentFile: [it_was_all_just_lying_there_abby.menupage]
+															TabContentBlock: [parts-and-supplements-multiplier-ranges]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [NO RETURN]
+															TabContentFile: [it_was_all_just_lying_there_no_return.menupage]
+															TabContentBlock: [parts-and-supplements-multiplier-ranges]
+														}
+													}
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Presets]
+										Section: [abbyMultipliers]
+										ControlType: [Preset]
+										PresetID: [lyingabbypartsandsupplements]
+										PresetNames: ["Scarce", "Balanced", "Eugene's Stash"]
+										PresetDefault: [Default]
+										PresetCustomText: [Custom]
+										ControlDescription:	[
+																Presets for players that prefer not to adjust lots of settings.
+																
+																Scarce: Supplement and part pickups are randomised to have as little as 10% of the vanilla amount. All supplement and part pickups will always have at least 1 pill/part.
+																
+																Balanced: Supplement and part pickups are randomised with up to double their vanilla amount. All supplement and part pickups will always hold at least their vanilla amount.
+																
+																Eugene's Stash: Supplement and part pickups randomly hold up to 5 times their vanilla amount. All supplement and part pickups will always hold at least their vanilla amount.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Randomise Pickup Sizes]
+										Section: [abbyMultipliers]
+										SettingName: [abbyRandomisePartsAndSupplements]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingabbypartsandsupplements]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDescription:	[
+																Apply randomisation to the multiplied amount. Parts or supplements whose multiplier is off are not randomised.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Global Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplyAllPartsAndSupplements]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingabbypartsandsupplements]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Global multiplier for parts and supplements. Individual Multipliers apply when disabled.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandAllPartsAndSupplements]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountPartsAndSupplements]
+										SelectorLabel: [range("PartsAndSupplements", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllPartsAndSupplements = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountPartsAndSupplements > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandAllPartsAndSupplements, "AllPartsAndSupplements")]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbypartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlDependency: [abbyMultiplyAllPartsAndSupplements = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What every parts or supplements pickup holding ", range("PartsAndSupplements", 1, abbyBandAllPartsAndSupplements, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 2 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand2AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbypartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 3 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand3AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbypartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 4 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand4AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbypartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 5 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand5AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbypartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 6 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand6AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbypartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 7 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand7AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbypartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 8 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand8AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbypartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 9 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand9AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbypartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 10 Global Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [abbyBand10AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingabbypartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [abbyBands.abbyCountPartsAndSupplements > 10]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Parts Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplyParts]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllPartsAndSupplements = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a parts pickup holds. Off leaves every parts pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Parts Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandParts]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountPartsAndSupplements]
+										SelectorLabel: [range("PartsAndSupplements", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyParts = 1 AND abbyMultiplyAllPartsAndSupplements = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Parts Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountPartsAndSupplements > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Parts Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandParts, "Parts")]
+										DefaultValue: [1.0]
+										ControlDependency: [abbyMultiplyParts = 1 AND abbyMultiplyAllPartsAndSupplements = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Parts Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a parts pickup holding ", range("PartsAndSupplements", 1, abbyBandParts, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Supplements Multiplier]
+										Section: [abbyMultipliers]
+										SettingName: [abbyMultiplySupplements]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplyAllPartsAndSupplements = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a supplements pickup holds. Off leaves every supplements pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Supplements Multiplier Range]
+										Section: [abbyMultipliers]
+										SettingName: [abbyBandSupplements]
+										ControlType: [Selector]
+										SelectorCount: [abbyBands.abbyCountPartsAndSupplements]
+										SelectorLabel: [range("PartsAndSupplements", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [abbyMultiplySupplements = 1 AND abbyMultiplyAllPartsAndSupplements = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Supplements Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [abbyBands.abbyCountPartsAndSupplements > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Supplements Multiplier]
+										Section: [abbyMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("abbyBand", abbyBandSupplements, "Supplements")]
+										DefaultValue: [1.0]
+										ControlDependency: [abbyMultiplySupplements = 1 AND abbyMultiplyAllPartsAndSupplements = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Supplements Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a supplements pickup holding ", range("PartsAndSupplements", 1, abbyBandSupplements, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [CARRY CAPACITY]
+					BlockId: [parts-and-supplements-carry-capacity]
+					Content:	{
+									{	ItemType: [Control]
+										ControlTitle: [Presets]
+										Section: [abbyCarryLimits]
+										ControlType: [Preset]
+										PresetID: [lyingabbypartsandsupplementscapacity]
+										PresetNames: ["Light Traveller", "Grounded"]
+										PresetDefault: [Default]
+										PresetCustomText: [Custom]
+										ControlDescription:	[
+																Presets for players that prefer not to adjust lots of settings.
+																
+																Light Traveller: Only carry up to 100 parts or supplements.
+																
+																Grounded: Carry up to 300 parts and 200 supplements.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Global Carry Limit]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitAllPartsAndSupplements]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingabbypartsandsupplementscapacity]
+										PresetValue: [(0, 0), (1, 1), (2, 0)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Global carry limit for parts and supplements. Individual carry limits apply when disabled.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Carry Limit]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitAmountAllPartsAndSupplements]
+										ControlType: [Slider]
+										SliderMinValue: [99]
+										SliderMaxValue: [9999]
+										SliderStepSize: [99]
+										DefaultValue: [9999]
+										PresetControlID: [lyingabbypartsandsupplementscapacity]
+										PresetValue: [(0, 9999), (1, 100)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllPartsAndSupplements = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many parts, and how many supplements, the player may hold. Default is 9999.
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Parts]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitParts]
+										ControlType: [Slider]
+										SliderMinValue: [99]
+										SliderMaxValue: [9999]
+										SliderStepSize: [99]
+										DefaultValue: [9999]
+										PresetControlID: [lyingabbypartsandsupplementscapacity]
+										PresetValue: [(0, 9999), (2, 300)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllPartsAndSupplements = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many parts the player may hold. Default is 9999. 9999 is the game's way of saying there is no limit.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Supplements]
+										Section: [abbyCarryLimits]
+										SettingName: [abbyLimitSupplements]
+										ControlType: [Slider]
+										SliderMinValue: [99]
+										SliderMaxValue: [9999]
+										SliderStepSize: [99]
+										DefaultValue: [9999]
+										PresetControlID: [lyingabbypartsandsupplementscapacity]
+										PresetValue: [(0, 9999), (2, 200)]
+										MarkAsModified: [True]
+										ControlDependency: [abbyLimitAllPartsAndSupplements = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many supplements the player may hold. Default is 9999. 9999 is the game's way of saying there is no limit.
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [MULTIPLIER RANGES]
+					BlockId: [parts-and-supplements-multiplier-ranges]
+					Content:	{
+									{	ItemType: [Control]
+										ControlTitle: [Number of Ranges]
+										Section: [abbyBands]
+										SettingName: [abbyCountPartsAndSupplements]
+										ControlType: [Selector]
+										SelectorValues: ["Off" = 1, "2" = 2, "3" = 3, "4" = 4, "5" = 5, "6" = 6, "7" = 7, "8" = 8, "9" = 9, "10" = 10]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																How many ranges parts or supplements pickups are divided into by the amount they hold. Each range has its own multiplier. Off uses one multiplier for every amount.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 1 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand1SizePartsAndSupplements]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [2500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountPartsAndSupplements > 1]
+										ControlDescription:	[
+																CONCAT("Range 1 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 1, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 2 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand2SizePartsAndSupplements]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand1SizePartsAndSupplements)]
+										SliderMaxValue: [2500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [2]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountPartsAndSupplements > 2]
+										ControlDescription:	[
+																CONCAT("Range 2 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 2, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 3 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand3SizePartsAndSupplements]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand2SizePartsAndSupplements)]
+										SliderMaxValue: [2500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountPartsAndSupplements > 3]
+										ControlDescription:	[
+																CONCAT("Range 3 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 3, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 4 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand4SizePartsAndSupplements]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand3SizePartsAndSupplements)]
+										SliderMaxValue: [2500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [4]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountPartsAndSupplements > 4]
+										ControlDescription:	[
+																CONCAT("Range 4 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 4, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 5 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand5SizePartsAndSupplements]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand4SizePartsAndSupplements)]
+										SliderMaxValue: [2500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [5]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountPartsAndSupplements > 5]
+										ControlDescription:	[
+																CONCAT("Range 5 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 5, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 6 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand6SizePartsAndSupplements]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand5SizePartsAndSupplements)]
+										SliderMaxValue: [2500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [6]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountPartsAndSupplements > 6]
+										ControlDescription:	[
+																CONCAT("Range 6 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 6, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 7 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand7SizePartsAndSupplements]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand6SizePartsAndSupplements)]
+										SliderMaxValue: [2500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [7]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountPartsAndSupplements > 7]
+										ControlDescription:	[
+																CONCAT("Range 7 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 7, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 8 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand8SizePartsAndSupplements]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand7SizePartsAndSupplements)]
+										SliderMaxValue: [2500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [8]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountPartsAndSupplements > 8]
+										ControlDescription:	[
+																CONCAT("Range 8 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 8, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 9 Size]
+										Section: [abbyBands]
+										SettingName: [abbyBand9SizePartsAndSupplements]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(abbyBands.abbyBand8SizePartsAndSupplements)]
+										SliderMaxValue: [2500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [9]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [abbyBands.abbyCountPartsAndSupplements > 9]
+										ControlDescription:	[
+																CONCAT("Range 9 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 9, "more than"), ".")
+															]
+									}
+								}
+				}
+			}

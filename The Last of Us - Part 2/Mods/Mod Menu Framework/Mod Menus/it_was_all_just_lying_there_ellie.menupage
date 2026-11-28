@@ -1,0 +1,3639 @@
+DefineMenuPage: [IT WAS ALL JUST LYING THERE: ELLIE]
+ConfigurationFile: [It Was All Just Lying There\it_was_all_just_lying_there.ini]
+Formula:	[
+				range(type, unit, k, above) = LET(
+				    count, SETTING(CONCAT("ellieBands.ellieCount", type)),
+				    top,   SETTING(CONCAT("ellieBands.ellieBand", k, "Size", type)),
+				    below, IF(k = 1, 0, SETTING(CONCAT("ellieBands.ellieBand", k - 1, "Size", type))),
+				    IFS(count = 1,          "any amount",
+				        k >= count,         CONCAT(above, " ", FRACTION(below)),
+				        below + unit = top, CONCAT(FRACTION(top), IF(unit = 1, " only", "")),
+				        True,               CONCAT(FRACTION(below + unit), " to ", FRACTION(top))))
+			]
+Content:	{
+				{	ItemType: [Submenu]
+					SubmenuTitle: [CRAFTING MATERIALS]
+					BlockId: [crafting-materials]
+					Content:	{
+									{	ItemType: [Submenu]
+										SubmenuTitle: [CARRY CAPACITY]
+										PageType: [Fullscreen-With-Tabs]
+										FollowTabs: [True]
+										Content:	{
+														{	ItemType: [Tab]
+															TabTitle: [ELLIE]
+															TabContentFile: [it_was_all_just_lying_there_ellie.menupage]
+															TabContentBlock: [crafting-materials-carry-capacity]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [ABBY]
+															TabContentFile: [it_was_all_just_lying_there_abby.menupage]
+															TabContentBlock: [crafting-materials-carry-capacity]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [NO RETURN]
+															TabContentFile: [it_was_all_just_lying_there_no_return.menupage]
+															TabContentBlock: [crafting-materials-carry-capacity]
+														}
+													}
+									}
+									{	ItemType: [Submenu]
+										SubmenuTitle: [MULTIPLIER RANGES]
+										PageType: [Fullscreen-With-Tabs]
+										FollowTabs: [True]
+										Content:	{
+														{	ItemType: [Tab]
+															TabTitle: [ELLIE]
+															TabContentFile: [it_was_all_just_lying_there_ellie.menupage]
+															TabContentBlock: [crafting-materials-multiplier-ranges]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [ABBY]
+															TabContentFile: [it_was_all_just_lying_there_abby.menupage]
+															TabContentBlock: [crafting-materials-multiplier-ranges]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [NO RETURN]
+															TabContentFile: [it_was_all_just_lying_there_no_return.menupage]
+															TabContentBlock: [crafting-materials-multiplier-ranges]
+														}
+													}
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Presets]
+										Section: [ellieMultipliers]
+										ControlType: [Preset]
+										PresetID: [lyingelliecraftingmaterials]
+										PresetNames: ["Scarce", "Balanced", "Bloater"]
+										PresetDefault: [Default]
+										PresetCustomText: [Custom]
+										ControlDescription:	[
+																Presets for players that prefer not to adjust lots of settings.
+																
+																Scarce: Pickups are randomised to have as little as 10% of the vanilla amount. All crafting material pickups will always have at least 0.25 items.
+																
+																Balanced: Pickups are randomised with up to double their vanilla amount. All crafting material pickups will always hold at least their vanilla amount.
+																
+																Bloater: Pickups randomly hold up to 5 times their vanilla amount. All crafting material pickups will always hold at least their vanilla amount.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Randomise Pickup Sizes]
+										Section: [ellieMultipliers]
+										SettingName: [ellieRandomiseCraftingMaterials]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingelliecraftingmaterials]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDescription:	[
+																Apply randomisation to the multiplied amount. A crafting material whose multiplier is off is not randomised.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Global Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplyAllCraftingMaterials]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingelliecraftingmaterials]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Global multiplier for crafting materials. Individual Multipliers apply when disabled.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandAllCraftingMaterials]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountCraftingMaterials]
+										SelectorLabel: [range("CraftingMaterials", 0.25, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllCraftingMaterials = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandAllCraftingMaterials, "AllCraftingMaterials")]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingelliecraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlDependency: [ellieMultiplyAllCraftingMaterials = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What every crafting material pickup holding ", range("CraftingMaterials", 0.25, ellieBandAllCraftingMaterials, "more than"), " is multiplied by. The result is rounded to the nearest quarter.")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 2 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand2AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingelliecraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 3 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand3AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingelliecraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 4 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand4AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingelliecraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 5 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand5AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingelliecraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 6 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand6AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingelliecraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 7 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand7AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingelliecraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 8 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand8AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingelliecraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 9 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand9AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingelliecraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 10 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand10AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingelliecraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 10]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Alcohol Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplyAlcohol]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what an alcohol pickup holds. Off leaves every alcohol pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Alcohol Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandAlcohol]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountCraftingMaterials]
+										SelectorLabel: [range("CraftingMaterials", 0.25, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAlcohol = 1 AND ellieMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Alcohol Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Alcohol Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandAlcohol, "Alcohol")]
+										DefaultValue: [1.0]
+										ControlDependency: [ellieMultiplyAlcohol = 1 AND ellieMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Alcohol Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What an alcohol pickup holding ", range("CraftingMaterials", 0.25, ellieBandAlcohol, "more than"), " is multiplied by. The result is rounded to the nearest quarter.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Binding Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplyBinding]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a binding pickup holds. Off leaves every binding pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Binding Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandBinding]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountCraftingMaterials]
+										SelectorLabel: [range("CraftingMaterials", 0.25, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyBinding = 1 AND ellieMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Binding Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Binding Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandBinding, "Binding")]
+										DefaultValue: [1.0]
+										ControlDependency: [ellieMultiplyBinding = 1 AND ellieMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Binding Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a binding pickup holding ", range("CraftingMaterials", 0.25, ellieBandBinding, "more than"), " is multiplied by. The result is rounded to the nearest quarter.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Blade Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplyBlade]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a blade pickup holds. Off leaves every blade pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Blade Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandBlade]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountCraftingMaterials]
+										SelectorLabel: [range("CraftingMaterials", 0.25, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyBlade = 1 AND ellieMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Blade Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Blade Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandBlade, "Blade")]
+										DefaultValue: [1.0]
+										ControlDependency: [ellieMultiplyBlade = 1 AND ellieMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Blade Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a blade pickup holding ", range("CraftingMaterials", 0.25, ellieBandBlade, "more than"), " is multiplied by. The result is rounded to the nearest quarter.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Canister Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplyCanister]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a canister pickup holds. Off leaves every canister pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Canister Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandCanister]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountCraftingMaterials]
+										SelectorLabel: [range("CraftingMaterials", 0.25, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyCanister = 1 AND ellieMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Canister Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Canister Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandCanister, "Canister")]
+										DefaultValue: [1.0]
+										ControlDependency: [ellieMultiplyCanister = 1 AND ellieMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Canister Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a canister pickup holding ", range("CraftingMaterials", 0.25, ellieBandCanister, "more than"), " is multiplied by. The result is rounded to the nearest quarter.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Explosive Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplyExplosive]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what an explosive pickup holds. Off leaves every explosive pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Explosive Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandExplosive]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountCraftingMaterials]
+										SelectorLabel: [range("CraftingMaterials", 0.25, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyExplosive = 1 AND ellieMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Explosive Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Explosive Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandExplosive, "Explosive")]
+										DefaultValue: [1.0]
+										ControlDependency: [ellieMultiplyExplosive = 1 AND ellieMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Explosive Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What an explosive pickup holding ", range("CraftingMaterials", 0.25, ellieBandExplosive, "more than"), " is multiplied by. The result is rounded to the nearest quarter.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Rag Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplyRag]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a rag pickup holds. Off leaves every rag pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Rag Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandRag]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountCraftingMaterials]
+										SelectorLabel: [range("CraftingMaterials", 0.25, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyRag = 1 AND ellieMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Rag Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Rag Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandRag, "Rag")]
+										DefaultValue: [1.0]
+										ControlDependency: [ellieMultiplyRag = 1 AND ellieMultiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Rag Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a rag pickup holding ", range("CraftingMaterials", 0.25, ellieBandRag, "more than"), " is multiplied by. The result is rounded to the nearest quarter.")
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [CARRY CAPACITY]
+					BlockId: [crafting-materials-carry-capacity]
+					Content:	{
+									{	ItemType: [Control]
+										ControlTitle: [Presets]
+										Section: [ellieCarryLimits]
+										ControlType: [Preset]
+										PresetID: [lyingelliecraftingmaterialscapacity]
+										PresetNames: ["Light Traveller", "Balanced", "Apostate"]
+										PresetDefault: [Default]
+										PresetCustomText: [Custom]
+										ControlDescription:	[
+																Presets for players that prefer not to adjust lots of settings.
+																
+																Light Traveller: Only carry 1 of each crafting material.
+																
+																Balanced: Crafting material carry limits are doubled.
+																
+																Apostate: Hold up to 40 of any crafting material.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Global Carry Limit]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitAllCraftingMaterials]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingelliecraftingmaterialscapacity]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Global carry limit for crafting materials. Individual carry limits apply when disabled.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Carry Limit]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitAmountAllCraftingMaterials]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [2499]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										PresetControlID: [lyingelliecraftingmaterialscapacity]
+										PresetValue: [(0, 3), (1, 1), (2, 6), (3, 40)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllCraftingMaterials = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many whole crafting materials of each type the player may hold. Default is 3.
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Alcohol]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitAlcohol]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [2499]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many whole alcohol items the player may hold. Default is 3.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Binding]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitBinding]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [2499]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many whole binding items the player may hold. Default is 3.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Blade]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitBlade]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [2499]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many whole blade items the player may hold. Default is 3.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Canister]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitCanister]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [2499]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many whole canister items the player may hold. Default is 3.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Explosive]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitExplosive]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [2499]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many whole explosive items the player may hold. Default is 3.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Rag]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitRag]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [2499]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many whole rag items the player may hold. Default is 3.
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [MULTIPLIER RANGES]
+					BlockId: [crafting-materials-multiplier-ranges]
+					Content:	{
+									{	ItemType: [Control]
+										ControlTitle: [Number of Ranges]
+										Section: [ellieBands]
+										SettingName: [ellieCountCraftingMaterials]
+										ControlType: [Selector]
+										SelectorValues: ["Off" = 1, "2" = 2, "3" = 3, "4" = 4, "5" = 5, "6" = 6, "7" = 7, "8" = 8, "9" = 9, "10" = 10]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																How many ranges crafting material pickups are divided into by the amount they hold. Each range has its own multiplier. Off uses one multiplier for every amount.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 1 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand1SizeCraftingMaterials]
+										ControlType: [Slider]
+										SliderMinValue: [0.25]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [0.25]
+										DefaultValue: [0.25]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 1]
+										ControlDescription:	[
+																CONCAT("Range 1 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 1, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 2 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand2SizeCraftingMaterials]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand1SizeCraftingMaterials)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [0.25]
+										DefaultValue: [0.5]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 2]
+										ControlDescription:	[
+																CONCAT("Range 2 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 2, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 3 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand3SizeCraftingMaterials]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand2SizeCraftingMaterials)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [0.25]
+										DefaultValue: [0.75]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 3]
+										ControlDescription:	[
+																CONCAT("Range 3 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 3, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 4 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand4SizeCraftingMaterials]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand3SizeCraftingMaterials)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [0.25]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 4]
+										ControlDescription:	[
+																CONCAT("Range 4 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 4, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 5 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand5SizeCraftingMaterials]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand4SizeCraftingMaterials)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [0.25]
+										DefaultValue: [1.25]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 5]
+										ControlDescription:	[
+																CONCAT("Range 5 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 5, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 6 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand6SizeCraftingMaterials]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand5SizeCraftingMaterials)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [0.25]
+										DefaultValue: [1.5]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 6]
+										ControlDescription:	[
+																CONCAT("Range 6 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 6, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 7 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand7SizeCraftingMaterials]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand6SizeCraftingMaterials)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [0.25]
+										DefaultValue: [1.75]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 7]
+										ControlDescription:	[
+																CONCAT("Range 7 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 7, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 8 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand8SizeCraftingMaterials]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand7SizeCraftingMaterials)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [0.25]
+										DefaultValue: [2]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 8]
+										ControlDescription:	[
+																CONCAT("Range 8 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 8, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 9 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand9SizeCraftingMaterials]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand8SizeCraftingMaterials)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [0.25]
+										DefaultValue: [2.25]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountCraftingMaterials > 9]
+										ControlDescription:	[
+																CONCAT("Range 9 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 9, "more than"), ".")
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [AMMO]
+					BlockId: [ammo]
+					Content:	{
+									{	ItemType: [Submenu]
+										SubmenuTitle: [CARRY CAPACITY]
+										PageType: [Fullscreen-With-Tabs]
+										FollowTabs: [True]
+										Content:	{
+														{	ItemType: [Tab]
+															TabTitle: [ELLIE]
+															TabContentFile: [it_was_all_just_lying_there_ellie.menupage]
+															TabContentBlock: [ammo-carry-capacity]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [ABBY]
+															TabContentFile: [it_was_all_just_lying_there_abby.menupage]
+															TabContentBlock: [ammo-carry-capacity]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [NO RETURN]
+															TabContentFile: [it_was_all_just_lying_there_no_return.menupage]
+															TabContentBlock: [ammo-carry-capacity]
+														}
+													}
+									}
+									{	ItemType: [Submenu]
+										SubmenuTitle: [MULTIPLIER RANGES]
+										PageType: [Fullscreen-With-Tabs]
+										FollowTabs: [True]
+										Content:	{
+														{	ItemType: [Tab]
+															TabTitle: [ELLIE]
+															TabContentFile: [it_was_all_just_lying_there_ellie.menupage]
+															TabContentBlock: [ammo-multiplier-ranges]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [ABBY]
+															TabContentFile: [it_was_all_just_lying_there_abby.menupage]
+															TabContentBlock: [ammo-multiplier-ranges]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [NO RETURN]
+															TabContentFile: [it_was_all_just_lying_there_no_return.menupage]
+															TabContentBlock: [ammo-multiplier-ranges]
+														}
+													}
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Presets]
+										Section: [ellieMultipliers]
+										ControlType: [Preset]
+										PresetID: [lyingellieammo]
+										PresetNames: ["Scarce", "Balanced", "Wolf"]
+										PresetDefault: [Default]
+										PresetCustomText: [Custom]
+										ControlDescription:	[
+																Presets for players that prefer not to adjust lots of settings.
+																
+																Scarce: Ammo pickups are randomised to have as little as 10% of the vanilla amount. All ammo pickups will always have at least 1 round.
+																
+																Balanced: Ammo pickups are randomised with up to double their vanilla amount. All ammo pickups will always hold at least their vanilla amount.
+																
+																Wolf: Ammo pickups randomly hold up to 5 times their vanilla amount. All ammo pickups will always hold at least their vanilla amount.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Randomise Pickup Sizes]
+										Section: [ellieMultipliers]
+										SettingName: [ellieRandomiseAmmo]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingellieammo]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDescription:	[
+																Apply randomisation to the multiplied amount. Ammunition whose multiplier is off is not randomised.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Global Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplyAllAmmo]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingellieammo]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Global multiplier for ammunition. Individual Multipliers apply when disabled.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandAllAmmo]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllAmmo = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandAllAmmo, "AllAmmo")]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingellieammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlDependency: [ellieMultiplyAllAmmo = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What every ammunition pickup holding ", range("Ammo", 1, ellieBandAllAmmo, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 2 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand2AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingellieammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 3 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand3AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingellieammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 4 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand4AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingellieammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 5 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand5AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingellieammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 6 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand6AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingellieammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 7 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand7AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingellieammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 8 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand8AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingellieammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 9 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand9AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingellieammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 10 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand10AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingellieammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountAmmo > 10]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Semi-Auto Pistol Ammo Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplyAmmoPistol]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a Semi-Auto Pistol ammo pickup holds. Off leaves every Semi-Auto Pistol ammo pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Semi-Auto Pistol Ammo Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandAmmoPistol]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAmmoPistol = 1 AND ellieMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Semi-Auto Pistol Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Semi-Auto Pistol Ammo Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandAmmoPistol, "AmmoPistol")]
+										DefaultValue: [1.0]
+										ControlDependency: [ellieMultiplyAmmoPistol = 1 AND ellieMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Semi-Auto Pistol Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a Semi-Auto Pistol ammo pickup holding ", range("Ammo", 1, ellieBandAmmoPistol, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Revolver Ammo Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplyAmmoRevolver]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a revolver ammo pickup holds. Off leaves every revolver ammo pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Revolver Ammo Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandAmmoRevolver]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAmmoRevolver = 1 AND ellieMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Revolver Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Revolver Ammo Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandAmmoRevolver, "AmmoRevolver")]
+										DefaultValue: [1.0]
+										ControlDependency: [ellieMultiplyAmmoRevolver = 1 AND ellieMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Revolver Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a revolver ammo pickup holding ", range("Ammo", 1, ellieBandAmmoRevolver, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Rifle Ammo Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplyAmmoRifle]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a rifle ammo pickup holds. Off leaves every rifle ammo pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Rifle Ammo Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandAmmoRifle]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAmmoRifle = 1 AND ellieMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Rifle Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Rifle Ammo Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandAmmoRifle, "AmmoRifle")]
+										DefaultValue: [1.0]
+										ControlDependency: [ellieMultiplyAmmoRifle = 1 AND ellieMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Rifle Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a rifle ammo pickup holding ", range("Ammo", 1, ellieBandAmmoRifle, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Shotgun Shells Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplyAmmoShotgun]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a shotgun shells pickup holds. Off leaves every shotgun shells pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Shotgun Shells Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandAmmoShotgun]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAmmoShotgun = 1 AND ellieMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Shotgun Shells Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Shotgun Shells Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandAmmoShotgun, "AmmoShotgun")]
+										DefaultValue: [1.0]
+										ControlDependency: [ellieMultiplyAmmoShotgun = 1 AND ellieMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Shotgun Shells Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a shotgun shells pickup holding ", range("Ammo", 1, ellieBandAmmoShotgun, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Arrows Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplyAmmoArrow]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what an arrows pickup holds. Off leaves every arrows pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Arrows Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandAmmoArrow]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAmmoArrow = 1 AND ellieMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Arrows Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Arrows Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandAmmoArrow, "AmmoArrow")]
+										DefaultValue: [1.0]
+										ControlDependency: [ellieMultiplyAmmoArrow = 1 AND ellieMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Arrows Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What an arrows pickup holding ", range("Ammo", 1, ellieBandAmmoArrow, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Explosive Arrows Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplyAmmoArrowExplosive]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what an explosive arrows pickup holds. Off leaves every explosive arrows pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Explosive Arrows Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandAmmoArrowExplosive]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAmmoArrowExplosive = 1 AND ellieMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Explosive Arrows Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Explosive Arrows Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandAmmoArrowExplosive, "AmmoArrowExplosive")]
+										DefaultValue: [1.0]
+										ControlDependency: [ellieMultiplyAmmoArrowExplosive = 1 AND ellieMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Explosive Arrows Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What an explosive arrows pickup holding ", range("Ammo", 1, ellieBandAmmoArrowExplosive, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Silenced Submachine Gun Ammo Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplyAmmoRifleMpx5]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a Silenced Submachine Gun ammo pickup holds. Off leaves every Silenced Submachine Gun ammo pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Silenced Submachine Gun Ammo Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandAmmoRifleMpx5]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAmmoRifleMpx5 = 1 AND ellieMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Silenced Submachine Gun Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Silenced Submachine Gun Ammo Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandAmmoRifleMpx5, "AmmoRifleMpx5")]
+										DefaultValue: [1.0]
+										ControlDependency: [ellieMultiplyAmmoRifleMpx5 = 1 AND ellieMultiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Silenced Submachine Gun Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a Silenced Submachine Gun ammo pickup holding ", range("Ammo", 1, ellieBandAmmoRifleMpx5, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [CARRY CAPACITY]
+					BlockId: [ammo-carry-capacity]
+					Content:	{
+									{	ItemType: [Control]
+										ControlTitle: [Presets]
+										Section: [ellieCarryLimits]
+										ControlType: [Preset]
+										PresetID: [lyingellieammocapacity]
+										PresetNames: ["Light Traveller", "Balanced", "Payback"]
+										PresetDefault: [Default]
+										PresetCustomText: [Custom]
+										ControlDescription:	[
+																Presets for players that prefer not to adjust lots of settings.
+																
+																Light Traveller: Only carry 3 extra rounds for each weapon.
+																
+																Balanced: Carry an extra clip for every weapon, and weapons have larger capacities.
+																
+																Payback: Carry up to 400 rounds for every weapon, and weapon capacities are set to maximum.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Global Carry Limit]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitAllAmmo]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingellieammocapacity]
+										PresetValue: [(0, 0), (1, 1), (2, 0), (3, 1)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Global carry limit for ammunition. Individual carry limits apply when disabled.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Carry Limit]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitAmountAllAmmo]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [100]
+										PresetControlID: [lyingellieammocapacity]
+										PresetValue: [(0, 100), (1, 3), (3, 400)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllAmmo = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How much ammunition of each type the player may hold, whatever upgrades are owned. Default is 100.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Change Weapon Capacities]
+										Section: [ellieMagazines]
+										SettingName: [ellieChangeMagazines]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingellieammocapacity]
+										PresetValue: [(0, 0), (1, 0), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Sets each weapon's capacity (the shots it holds before requiring a reload) and what each level of its capacity upgrade adds. Off uses the game's default capacity.
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Semi-Auto Pistol Ammo]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitAmmoPistol]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [16]
+										PresetControlID: [lyingellieammocapacity]
+										PresetValue: [(0, 16), (2, 26)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How much <b>Semi-Auto Pistol</b> ammo the player may hold. Default is 16.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Semi-Auto Pistol Magazine]
+										Section: [ellieMagazines]
+										SettingName: [ellieMagazinePistolBeretta]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [6]
+										PresetControlID: [lyingellieammocapacity]
+										PresetValue: [(2, 8), (3, 50)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieChangeMagazines = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many rounds in the <b>Semi-Auto Pistol</b> magazine, without a capacity upgrade. Default is 6.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Semi-Auto Pistol Upgrade Capacity]
+										Section: [ellieMagazines]
+										SettingName: [ellieMagazineAddPistolBeretta]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [20]
+										SliderStepSize: [1]
+										DefaultValue: [4]
+										PresetControlID: [lyingellieammocapacity]
+										PresetValue: [(2, 5), (3, 20)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieChangeMagazines = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many rounds a capacity upgrade adds to the magazine. Default is 4.
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Revolver Ammo]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitAmmoRevolver]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [12]
+										PresetControlID: [lyingellieammocapacity]
+										PresetValue: [(0, 12), (2, 18)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How much <b>Revolver</b> ammo the player may hold. Default is 12.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Revolver Cylinder]
+										Section: [ellieMagazines]
+										SettingName: [ellieMagazinePistolRevolverTaurus]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [6]
+										PresetControlID: [lyingellieammocapacity]
+										PresetValue: [(2, 8), (3, 50)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieChangeMagazines = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many rounds in the <b>Revolver</b> cylinder. Default is 6.
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Bolt-Action Rifle Ammo]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitAmmoRifle]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [9]
+										PresetControlID: [lyingellieammocapacity]
+										PresetValue: [(0, 9), (2, 15)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How much <b>Bolt-Action Rifle</b> ammo the player may hold. Default is 9.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Bolt-Action Rifle Magazine]
+										Section: [ellieMagazines]
+										SettingName: [ellieMagazineRifleRemingtonBolt]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										PresetControlID: [lyingellieammocapacity]
+										PresetValue: [(2, 4), (3, 50)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieChangeMagazines = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many rounds the <b>Bolt-Action Rifle</b> holds before a reload, without a capacity upgrade. Default is 3.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Bolt-Action Rifle Upgrade Capacity]
+										Section: [ellieMagazines]
+										SettingName: [ellieMagazineAddRifleRemingtonBolt]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [20]
+										SliderStepSize: [1]
+										DefaultValue: [3]
+										PresetControlID: [lyingellieammocapacity]
+										PresetValue: [(2, 4), (3, 20)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieChangeMagazines = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many rounds a capacity upgrade adds to the magazine. Default is 3.
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Pump Shotgun Shells]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitAmmoShotgun]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [8]
+										PresetControlID: [lyingellieammocapacity]
+										PresetValue: [(0, 8), (2, 14)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many <b>Pump Shotgun</b> shells the player may hold. Default is 8.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Pump Shotgun Magazine]
+										Section: [ellieMagazines]
+										SettingName: [ellieMagazineShotgunRemingtonPump]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [4]
+										PresetControlID: [lyingellieammocapacity]
+										PresetValue: [(2, 5), (3, 50)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieChangeMagazines = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many shells in the <b>Pump Shotgun</b> tube magazine, without a capacity upgrade. Default is 4.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Pump Shotgun Upgrade Capacity]
+										Section: [ellieMagazines]
+										SettingName: [ellieMagazineAddShotgunRemingtonPump]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [20]
+										SliderStepSize: [1]
+										DefaultValue: [2]
+										PresetControlID: [lyingellieammocapacity]
+										PresetValue: [(2, 3), (3, 20)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieChangeMagazines = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many shells a capacity upgrade adds to the tube magazine. Default is 2.
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Arrows]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitAmmoArrow]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [6]
+										PresetControlID: [lyingellieammocapacity]
+										PresetValue: [(0, 6), (2, 8)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many <b>Arrows</b> the player may hold. Default is 6.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Craft More Arrows Upgrade Capacity]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieBonusAmmoArrow]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [200]
+										SliderStepSize: [1]
+										DefaultValue: [0]
+										PresetControlID: [lyingellieammocapacity]
+										PresetValue: [(0, 0), (1, 0), (2, 2), (3, 0)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many extra <b>Arrows</b> the player may hold once <b>Craft More Arrows</b> is owned. Default is 0.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Explosive Arrows]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitAmmoArrowExplosive]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										PresetControlID: [lyingellieammocapacity]
+										PresetValue: [(0, 3), (2, 4)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many <b>Explosive Arrows</b> the player may hold. Default is 3.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Craft More Explosive Arrows Upgrade Capacity]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieBonusAmmoArrowExplosive]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [200]
+										SliderStepSize: [1]
+										DefaultValue: [1]
+										PresetControlID: [lyingellieammocapacity]
+										PresetValue: [(0, 1), (1, 1), (2, 2), (3, 1)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many extra <b>Explosive Arrows</b> the player may hold once <b>Craft More Explosive Arrows</b> is owned. Default is 1.
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Silenced Submachine Gun Ammo]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitAmmoRifleMpx5]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [60]
+										PresetControlID: [lyingellieammocapacity]
+										PresetValue: [(0, 60), (2, 80)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How much <b>Silenced Submachine Gun</b> ammo the player may hold. Default is 60.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Silenced Submachine Gun Magazine]
+										Section: [ellieMagazines]
+										SettingName: [ellieMagazineRifleMpx5]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [20]
+										PresetControlID: [lyingellieammocapacity]
+										PresetValue: [(2, 25), (3, 100)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieChangeMagazines = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many rounds in the <b>Silenced Submachine Gun</b> magazine. Default is 20.
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [MULTIPLIER RANGES]
+					BlockId: [ammo-multiplier-ranges]
+					Content:	{
+									{	ItemType: [Control]
+										ControlTitle: [Number of Ranges]
+										Section: [ellieBands]
+										SettingName: [ellieCountAmmo]
+										ControlType: [Selector]
+										SelectorValues: ["Off" = 1, "2" = 2, "3" = 3, "4" = 4, "5" = 5, "6" = 6, "7" = 7, "8" = 8, "9" = 9, "10" = 10]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																How many ranges ammunition pickups are divided into by the amount they hold. Each range has its own multiplier. Off uses one multiplier for every amount.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 1 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand1SizeAmmo]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountAmmo > 1]
+										ControlDescription:	[
+																CONCAT("Range 1 covers ammunition pickups holding ", range("Ammo", 1, 1, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 2 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand2SizeAmmo]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand1SizeAmmo)]
+										SliderMaxValue: [500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [2]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountAmmo > 2]
+										ControlDescription:	[
+																CONCAT("Range 2 covers ammunition pickups holding ", range("Ammo", 1, 2, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 3 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand3SizeAmmo]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand2SizeAmmo)]
+										SliderMaxValue: [500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountAmmo > 3]
+										ControlDescription:	[
+																CONCAT("Range 3 covers ammunition pickups holding ", range("Ammo", 1, 3, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 4 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand4SizeAmmo]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand3SizeAmmo)]
+										SliderMaxValue: [500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [4]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountAmmo > 4]
+										ControlDescription:	[
+																CONCAT("Range 4 covers ammunition pickups holding ", range("Ammo", 1, 4, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 5 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand5SizeAmmo]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand4SizeAmmo)]
+										SliderMaxValue: [500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [5]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountAmmo > 5]
+										ControlDescription:	[
+																CONCAT("Range 5 covers ammunition pickups holding ", range("Ammo", 1, 5, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 6 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand6SizeAmmo]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand5SizeAmmo)]
+										SliderMaxValue: [500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [6]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountAmmo > 6]
+										ControlDescription:	[
+																CONCAT("Range 6 covers ammunition pickups holding ", range("Ammo", 1, 6, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 7 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand7SizeAmmo]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand6SizeAmmo)]
+										SliderMaxValue: [500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [7]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountAmmo > 7]
+										ControlDescription:	[
+																CONCAT("Range 7 covers ammunition pickups holding ", range("Ammo", 1, 7, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 8 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand8SizeAmmo]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand7SizeAmmo)]
+										SliderMaxValue: [500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [8]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountAmmo > 8]
+										ControlDescription:	[
+																CONCAT("Range 8 covers ammunition pickups holding ", range("Ammo", 1, 8, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 9 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand9SizeAmmo]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand8SizeAmmo)]
+										SliderMaxValue: [500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [9]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountAmmo > 9]
+										ControlDescription:	[
+																CONCAT("Range 9 covers ammunition pickups holding ", range("Ammo", 1, 9, "more than"), ".")
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [ITEMS]
+					BlockId: [items]
+					Content:	{
+									{	ItemType: [Submenu]
+										SubmenuTitle: [CARRY CAPACITY]
+										PageType: [Fullscreen-With-Tabs]
+										FollowTabs: [True]
+										Content:	{
+														{	ItemType: [Tab]
+															TabTitle: [ELLIE]
+															TabContentFile: [it_was_all_just_lying_there_ellie.menupage]
+															TabContentBlock: [items-carry-capacity]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [ABBY]
+															TabContentFile: [it_was_all_just_lying_there_abby.menupage]
+															TabContentBlock: [items-carry-capacity]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [NO RETURN]
+															TabContentFile: [it_was_all_just_lying_there_no_return.menupage]
+															TabContentBlock: [items-carry-capacity]
+														}
+													}
+									}
+									{	ItemType: [Submenu]
+										SubmenuTitle: [MULTIPLIER RANGES]
+										PageType: [Fullscreen-With-Tabs]
+										FollowTabs: [True]
+										Content:	{
+														{	ItemType: [Tab]
+															TabTitle: [ELLIE]
+															TabContentFile: [it_was_all_just_lying_there_ellie.menupage]
+															TabContentBlock: [items-multiplier-ranges]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [ABBY]
+															TabContentFile: [it_was_all_just_lying_there_abby.menupage]
+															TabContentBlock: [items-multiplier-ranges]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [NO RETURN]
+															TabContentFile: [it_was_all_just_lying_there_no_return.menupage]
+															TabContentBlock: [items-multiplier-ranges]
+														}
+													}
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Presets]
+										Section: [ellieMultipliers]
+										ControlType: [Preset]
+										PresetID: [lyingellieitems]
+										PresetNames: ["Scarce", "Balanced", "Patrol"]
+										PresetDefault: [Default]
+										PresetCustomText: [Custom]
+										ControlDescription:	[
+																Presets for players that prefer not to adjust lots of settings.
+																
+																Scarce: Item pickups are randomised to have as little as 10% of the vanilla amount. All item pickups will always have at least 1 item.
+																
+																Balanced: Item pickups are randomised with up to double their vanilla amount. All item pickups will always hold at least their vanilla amount.
+																
+																Patrol: Item pickups randomly hold up to 5 times their vanilla amount. All item pickups will always hold at least their vanilla amount.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Randomise Pickup Sizes]
+										Section: [ellieMultipliers]
+										SettingName: [ellieRandomiseItems]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingellieitems]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDescription:	[
+																Apply randomisation to the multiplied amount. An item whose multiplier is off is not randomised.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Global Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplyAllItems]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingellieitems]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Global multiplier for items. Individual Multipliers apply when disabled.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandAllItems]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountItems]
+										SelectorLabel: [range("Items", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllItems = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountItems > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandAllItems, "AllItems")]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingellieitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlDependency: [ellieMultiplyAllItems = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What every item pickup holding ", range("Items", 1, ellieBandAllItems, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 2 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand2AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingellieitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 3 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand3AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingellieitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 4 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand4AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingellieitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 5 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand5AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingellieitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 6 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand6AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingellieitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 7 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand7AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingellieitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 8 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand8AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingellieitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 9 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand9AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingellieitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 10 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand10AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingellieitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountItems > 10]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Health Kit Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplyHealthKit]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a health kit pickup holds. Off leaves every health kit pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Health Kit Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandHealthKit]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountItems]
+										SelectorLabel: [range("Items", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyHealthKit = 1 AND ellieMultiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Health Kit Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountItems > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Health Kit Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandHealthKit, "HealthKit")]
+										DefaultValue: [1.0]
+										ControlDependency: [ellieMultiplyHealthKit = 1 AND ellieMultiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Health Kit Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a health kit pickup holding ", range("Items", 1, ellieBandHealthKit, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Molotov Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplyMolotov]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a molotov pickup holds. Off leaves every molotov pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Molotov Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandMolotov]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountItems]
+										SelectorLabel: [range("Items", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyMolotov = 1 AND ellieMultiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Molotov Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountItems > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Molotov Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandMolotov, "Molotov")]
+										DefaultValue: [1.0]
+										ControlDependency: [ellieMultiplyMolotov = 1 AND ellieMultiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Molotov Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a molotov pickup holding ", range("Items", 1, ellieBandMolotov, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Stun/Smoke Bomb Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplySmokeBomb]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a stun bomb or smoke bomb pickup holds. Off leaves every stun bomb and smoke bomb pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Stun/Smoke Bomb Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandSmokeBomb]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountItems]
+										SelectorLabel: [range("Items", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplySmokeBomb = 1 AND ellieMultiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Stun/Smoke Bomb Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountItems > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Stun/Smoke Bomb Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandSmokeBomb, "SmokeBomb")]
+										DefaultValue: [1.0]
+										ControlDependency: [ellieMultiplySmokeBomb = 1 AND ellieMultiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Stun/Smoke Bomb Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a stun bomb or smoke bomb pickup holding ", range("Items", 1, ellieBandSmokeBomb, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Trap Mine Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplyTrapBomb]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a trap mine pickup holds. Off leaves every trap mine pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Trap Mine Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandTrapBomb]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountItems]
+										SelectorLabel: [range("Items", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyTrapBomb = 1 AND ellieMultiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Trap Mine Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountItems > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Trap Mine Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandTrapBomb, "TrapBomb")]
+										DefaultValue: [1.0]
+										ControlDependency: [ellieMultiplyTrapBomb = 1 AND ellieMultiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Trap Mine Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a trap mine pickup holding ", range("Items", 1, ellieBandTrapBomb, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [CARRY CAPACITY]
+					BlockId: [items-carry-capacity]
+					Content:	{
+									{	ItemType: [Control]
+										ControlTitle: [Presets]
+										Section: [ellieCarryLimits]
+										ControlType: [Preset]
+										PresetID: [lyingellieitemscapacity]
+										PresetNames: ["Light Traveller", "Balanced", "FOB"]
+										PresetDefault: [Default]
+										PresetCustomText: [Custom]
+										ControlDescription:	[
+																Presets for players that prefer not to adjust lots of settings.
+																
+																Light Traveller: Only carry 1 of each item.
+																
+																Balanced: Item carry limits are doubled.
+																
+																FOB: Hold up to 100 of any item.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Global Carry Limit]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitAllItems]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingellieitemscapacity]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Global carry limit for items. Individual carry limits apply when disabled.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Carry Limit]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitAmountAllItems]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										PresetControlID: [lyingellieitemscapacity]
+										PresetValue: [(0, 3), (1, 1), (2, 6), (3, 100)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllItems = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many items of each type the player may hold, whatever upgrades are owned. Default is 3.
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Health Kit]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitHealthKit]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many health kit the player may hold. Default is 3.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Molotov]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitMolotov]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many molotov the player may hold. Default is 3.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Stun/Smoke Bomb]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitSmokeBomb]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many stun bombs and smoke bombs the player may hold: this one setting sets both. Default is 3. The Upgrade Bonus below is added to smoke bombs only.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Stun/Smoke Bomb Upgrade Bonus]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieBonusSmokeBomb]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [50]
+										SliderStepSize: [1]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many more smoke bombs the player may hold once Craft More Smoke Bombs is owned. Default is 1, as in the game.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Trap Mine]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitTrapBomb]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [9999]
+										SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many trap mine the player may hold. Default is 3.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Trap Mine Upgrade Bonus]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieBonusTrapBomb]
+										ControlType: [Slider]
+										SliderMinValue: [0]
+										SliderMaxValue: [50]
+										SliderStepSize: [1]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many more trap mines the player may hold once Craft More Trap Mines is owned. Default is 1, as in the game.
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [MULTIPLIER RANGES]
+					BlockId: [items-multiplier-ranges]
+					Content:	{
+									{	ItemType: [Control]
+										ControlTitle: [Number of Ranges]
+										Section: [ellieBands]
+										SettingName: [ellieCountItems]
+										ControlType: [Selector]
+										SelectorValues: ["Off" = 1, "2" = 2, "3" = 3, "4" = 4, "5" = 5, "6" = 6, "7" = 7, "8" = 8, "9" = 9, "10" = 10]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																How many ranges item pickups are divided into by the amount they hold. Each range has its own multiplier. Off uses one multiplier for every amount.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 1 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand1SizeItems]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountItems > 1]
+										ControlDescription:	[
+																CONCAT("Range 1 covers item pickups holding ", range("Items", 1, 1, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 2 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand2SizeItems]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand1SizeItems)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [2]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountItems > 2]
+										ControlDescription:	[
+																CONCAT("Range 2 covers item pickups holding ", range("Items", 1, 2, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 3 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand3SizeItems]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand2SizeItems)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountItems > 3]
+										ControlDescription:	[
+																CONCAT("Range 3 covers item pickups holding ", range("Items", 1, 3, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 4 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand4SizeItems]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand3SizeItems)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [4]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountItems > 4]
+										ControlDescription:	[
+																CONCAT("Range 4 covers item pickups holding ", range("Items", 1, 4, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 5 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand5SizeItems]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand4SizeItems)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [5]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountItems > 5]
+										ControlDescription:	[
+																CONCAT("Range 5 covers item pickups holding ", range("Items", 1, 5, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 6 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand6SizeItems]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand5SizeItems)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [6]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountItems > 6]
+										ControlDescription:	[
+																CONCAT("Range 6 covers item pickups holding ", range("Items", 1, 6, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 7 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand7SizeItems]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand6SizeItems)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [7]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountItems > 7]
+										ControlDescription:	[
+																CONCAT("Range 7 covers item pickups holding ", range("Items", 1, 7, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 8 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand8SizeItems]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand7SizeItems)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [8]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountItems > 8]
+										ControlDescription:	[
+																CONCAT("Range 8 covers item pickups holding ", range("Items", 1, 8, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 9 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand9SizeItems]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand8SizeItems)]
+										SliderMaxValue: [100]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [9]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountItems > 9]
+										ControlDescription:	[
+																CONCAT("Range 9 covers item pickups holding ", range("Items", 1, 9, "more than"), ".")
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [PARTS AND SUPPLEMENTS]
+					BlockId: [parts-and-supplements]
+					Content:	{
+									{	ItemType: [Submenu]
+										SubmenuTitle: [CARRY CAPACITY]
+										PageType: [Fullscreen-With-Tabs]
+										FollowTabs: [True]
+										Content:	{
+														{	ItemType: [Tab]
+															TabTitle: [ELLIE]
+															TabContentFile: [it_was_all_just_lying_there_ellie.menupage]
+															TabContentBlock: [parts-and-supplements-carry-capacity]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [ABBY]
+															TabContentFile: [it_was_all_just_lying_there_abby.menupage]
+															TabContentBlock: [parts-and-supplements-carry-capacity]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [NO RETURN]
+															TabContentFile: [it_was_all_just_lying_there_no_return.menupage]
+															TabContentBlock: [parts-and-supplements-carry-capacity]
+														}
+													}
+									}
+									{	ItemType: [Submenu]
+										SubmenuTitle: [MULTIPLIER RANGES]
+										PageType: [Fullscreen-With-Tabs]
+										FollowTabs: [True]
+										Content:	{
+														{	ItemType: [Tab]
+															TabTitle: [ELLIE]
+															TabContentFile: [it_was_all_just_lying_there_ellie.menupage]
+															TabContentBlock: [parts-and-supplements-multiplier-ranges]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [ABBY]
+															TabContentFile: [it_was_all_just_lying_there_abby.menupage]
+															TabContentBlock: [parts-and-supplements-multiplier-ranges]
+														}
+														{	ItemType: [Tab]
+															TabTitle: [NO RETURN]
+															TabContentFile: [it_was_all_just_lying_there_no_return.menupage]
+															TabContentBlock: [parts-and-supplements-multiplier-ranges]
+														}
+													}
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Presets]
+										Section: [ellieMultipliers]
+										ControlType: [Preset]
+										PresetID: [lyingelliepartsandsupplements]
+										PresetNames: ["Scarce", "Balanced", "Eugene's Stash"]
+										PresetDefault: [Default]
+										PresetCustomText: [Custom]
+										ControlDescription:	[
+																Presets for players that prefer not to adjust lots of settings.
+																
+																Scarce: Supplement and part pickups are randomised to have as little as 10% of the vanilla amount. All supplement and part pickups will always have at least 1 pill/part.
+																
+																Balanced: Supplement and part pickups are randomised with up to double their vanilla amount. All supplement and part pickups will always hold at least their vanilla amount.
+																
+																Eugene's Stash: Supplement and part pickups randomly hold up to 5 times their vanilla amount. All supplement and part pickups will always hold at least their vanilla amount.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Randomise Pickup Sizes]
+										Section: [ellieMultipliers]
+										SettingName: [ellieRandomisePartsAndSupplements]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingelliepartsandsupplements]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDescription:	[
+																Apply randomisation to the multiplied amount. Parts or supplements whose multiplier is off are not randomised.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Global Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplyAllPartsAndSupplements]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingelliepartsandsupplements]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Global multiplier for parts and supplements. Individual Multipliers apply when disabled.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandAllPartsAndSupplements]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountPartsAndSupplements]
+										SelectorLabel: [range("PartsAndSupplements", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllPartsAndSupplements = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountPartsAndSupplements > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandAllPartsAndSupplements, "AllPartsAndSupplements")]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingelliepartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlDependency: [ellieMultiplyAllPartsAndSupplements = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What every parts or supplements pickup holding ", range("PartsAndSupplements", 1, ellieBandAllPartsAndSupplements, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 2 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand2AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingelliepartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 3 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand3AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingelliepartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 4 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand4AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingelliepartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 5 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand5AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingelliepartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 6 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand6AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingelliepartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 7 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand7AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingelliepartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 8 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand8AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingelliepartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 9 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand9AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingelliepartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 10 Global Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [ellieBand10AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingelliepartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [ellieBands.ellieCountPartsAndSupplements > 10]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Parts Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplyParts]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllPartsAndSupplements = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a parts pickup holds. Off leaves every parts pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Parts Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandParts]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountPartsAndSupplements]
+										SelectorLabel: [range("PartsAndSupplements", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyParts = 1 AND ellieMultiplyAllPartsAndSupplements = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Parts Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountPartsAndSupplements > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Parts Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandParts, "Parts")]
+										DefaultValue: [1.0]
+										ControlDependency: [ellieMultiplyParts = 1 AND ellieMultiplyAllPartsAndSupplements = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Parts Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a parts pickup holding ", range("PartsAndSupplements", 1, ellieBandParts, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Supplements Multiplier]
+										Section: [ellieMultipliers]
+										SettingName: [ellieMultiplySupplements]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplyAllPartsAndSupplements = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a supplements pickup holds. Off leaves every supplements pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Supplements Multiplier Range]
+										Section: [ellieMultipliers]
+										SettingName: [ellieBandSupplements]
+										ControlType: [Selector]
+										SelectorCount: [ellieBands.ellieCountPartsAndSupplements]
+										SelectorLabel: [range("PartsAndSupplements", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [ellieMultiplySupplements = 1 AND ellieMultiplyAllPartsAndSupplements = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Supplements Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [ellieBands.ellieCountPartsAndSupplements > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Supplements Multiplier]
+										Section: [ellieMultipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("ellieBand", ellieBandSupplements, "Supplements")]
+										DefaultValue: [1.0]
+										ControlDependency: [ellieMultiplySupplements = 1 AND ellieMultiplyAllPartsAndSupplements = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Supplements Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a supplements pickup holding ", range("PartsAndSupplements", 1, ellieBandSupplements, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [CARRY CAPACITY]
+					BlockId: [parts-and-supplements-carry-capacity]
+					Content:	{
+									{	ItemType: [Control]
+										ControlTitle: [Presets]
+										Section: [ellieCarryLimits]
+										ControlType: [Preset]
+										PresetID: [lyingelliepartsandsupplementscapacity]
+										PresetNames: ["Light Traveller", "Grounded"]
+										PresetDefault: [Default]
+										PresetCustomText: [Custom]
+										ControlDescription:	[
+																Presets for players that prefer not to adjust lots of settings.
+																
+																Light Traveller: Only carry up to 100 parts or supplements.
+																
+																Grounded: Carry up to 300 parts and 200 supplements.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Global Carry Limit]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitAllPartsAndSupplements]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingelliepartsandsupplementscapacity]
+										PresetValue: [(0, 0), (1, 1), (2, 0)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Global carry limit for parts and supplements. Individual carry limits apply when disabled.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Carry Limit]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitAmountAllPartsAndSupplements]
+										ControlType: [Slider]
+										SliderMinValue: [99]
+										SliderMaxValue: [9999]
+										SliderStepSize: [99]
+										DefaultValue: [9999]
+										PresetControlID: [lyingelliepartsandsupplementscapacity]
+										PresetValue: [(0, 9999), (1, 100)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllPartsAndSupplements = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																How many parts, and how many supplements, the player may hold. Default is 9999.
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Parts]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitParts]
+										ControlType: [Slider]
+										SliderMinValue: [99]
+										SliderMaxValue: [9999]
+										SliderStepSize: [99]
+										DefaultValue: [9999]
+										PresetControlID: [lyingelliepartsandsupplementscapacity]
+										PresetValue: [(0, 9999), (2, 300)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllPartsAndSupplements = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many parts the player may hold. Default is 9999. 9999 is the game's way of saying there is no limit.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Supplements]
+										Section: [ellieCarryLimits]
+										SettingName: [ellieLimitSupplements]
+										ControlType: [Slider]
+										SliderMinValue: [99]
+										SliderMaxValue: [9999]
+										SliderStepSize: [99]
+										DefaultValue: [9999]
+										PresetControlID: [lyingelliepartsandsupplementscapacity]
+										PresetValue: [(0, 9999), (2, 200)]
+										MarkAsModified: [True]
+										ControlDependency: [ellieLimitAllPartsAndSupplements = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																How many supplements the player may hold. Default is 9999. 9999 is the game's way of saying there is no limit.
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [MULTIPLIER RANGES]
+					BlockId: [parts-and-supplements-multiplier-ranges]
+					Content:	{
+									{	ItemType: [Control]
+										ControlTitle: [Number of Ranges]
+										Section: [ellieBands]
+										SettingName: [ellieCountPartsAndSupplements]
+										ControlType: [Selector]
+										SelectorValues: ["Off" = 1, "2" = 2, "3" = 3, "4" = 4, "5" = 5, "6" = 6, "7" = 7, "8" = 8, "9" = 9, "10" = 10]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																How many ranges parts or supplements pickups are divided into by the amount they hold. Each range has its own multiplier. Off uses one multiplier for every amount.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 1 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand1SizePartsAndSupplements]
+										ControlType: [Slider]
+										SliderMinValue: [1]
+										SliderMaxValue: [2500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountPartsAndSupplements > 1]
+										ControlDescription:	[
+																CONCAT("Range 1 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 1, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 2 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand2SizePartsAndSupplements]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand1SizePartsAndSupplements)]
+										SliderMaxValue: [2500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [2]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountPartsAndSupplements > 2]
+										ControlDescription:	[
+																CONCAT("Range 2 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 2, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 3 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand3SizePartsAndSupplements]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand2SizePartsAndSupplements)]
+										SliderMaxValue: [2500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [3]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountPartsAndSupplements > 3]
+										ControlDescription:	[
+																CONCAT("Range 3 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 3, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 4 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand4SizePartsAndSupplements]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand3SizePartsAndSupplements)]
+										SliderMaxValue: [2500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [4]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountPartsAndSupplements > 4]
+										ControlDescription:	[
+																CONCAT("Range 4 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 4, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 5 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand5SizePartsAndSupplements]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand4SizePartsAndSupplements)]
+										SliderMaxValue: [2500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [5]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountPartsAndSupplements > 5]
+										ControlDescription:	[
+																CONCAT("Range 5 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 5, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 6 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand6SizePartsAndSupplements]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand5SizePartsAndSupplements)]
+										SliderMaxValue: [2500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [6]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountPartsAndSupplements > 6]
+										ControlDescription:	[
+																CONCAT("Range 6 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 6, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 7 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand7SizePartsAndSupplements]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand6SizePartsAndSupplements)]
+										SliderMaxValue: [2500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [7]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountPartsAndSupplements > 7]
+										ControlDescription:	[
+																CONCAT("Range 7 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 7, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 8 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand8SizePartsAndSupplements]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand7SizePartsAndSupplements)]
+										SliderMaxValue: [2500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [8]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountPartsAndSupplements > 8]
+										ControlDescription:	[
+																CONCAT("Range 8 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 8, "more than"), ".")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 9 Size]
+										Section: [ellieBands]
+										SettingName: [ellieBand9SizePartsAndSupplements]
+										ControlType: [Slider]
+										SliderMinValue: [STEPUP(ellieBands.ellieBand8SizePartsAndSupplements)]
+										SliderMaxValue: [2500]
+										SliderStepSize: [Logarithmic]
+										SliderSmallestStep: [1]
+										DefaultValue: [9]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlVisibility: [ellieBands.ellieCountPartsAndSupplements > 9]
+										ControlDescription:	[
+																CONCAT("Range 9 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 9, "more than"), ".")
+															]
+									}
+								}
+				}
+			}

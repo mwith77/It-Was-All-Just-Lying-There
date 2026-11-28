@@ -1,0 +1,3727 @@
+DefineMenuPage: [IT WAS ALL JUST LYING THERE]
+ConfigurationFile: [It Was All Just Lying There\it_was_all_just_lying_there.ini]
+OpenAs: [Overlay]
+Formula:	[
+				range(type, unit, k, above) = LET(
+				    count, SETTING(CONCAT("bands.count", type)),
+				    top,   SETTING(CONCAT("bands.band", k, "Size", type)),
+				    below, IF(k = 1, 0, SETTING(CONCAT("bands.band", k - 1, "Size", type))),
+				    IFS(count = 1,          "any amount",
+				        k >= count,         CONCAT(above, " ", FRACTION(below)),
+				        below + unit = top, CONCAT(FRACTION(top), IF(unit = 1, " only", "")),
+				        True,               CONCAT(FRACTION(below + unit), " to ", FRACTION(top))))
+			]
+Content:	{
+				{	ItemType: [Submenu]
+					SubmenuTitle: [CRAFTING MATERIALS]
+					Content:	{
+									{	ItemType: [Submenu]
+										SubmenuTitle: [CARRY CAPACITY]
+										Content:	{
+														{	ItemType: [Control]
+															ControlTitle: [Presets]
+															Section: [carryLimits]
+															ControlType: [Preset]
+															PresetID: [lyingcraftingmaterialscapacity]
+															PresetNames: ["Light Traveller", "Balanced", "Smuggler"]
+															PresetDefault: [Default]
+															PresetCustomText: [Custom]
+															ControlDescription:	[
+																					Presets for players that prefer not to adjust lots of settings.
+																					
+																					Light Traveller: Only carry 1 of each crafting material.
+																					
+																					Balanced: Crafting material carry limits are doubled.
+																					
+																					Smuggler: Hold up to 40 of any crafting material.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Enable Global Carry Limit]
+															Section: [carryLimits]
+															SettingName: [limitAllCraftingMaterials]
+															ControlType: [Toggle]
+															ToggleDisabledValue: ["OFF" = 0]
+															ToggleEnabledValue: ["ON" = 1]
+															DefaultValue: [0]
+															PresetControlID: [lyingcraftingmaterialscapacity]
+															PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlDescription:	[
+																					Global carry limit for crafting materials. Individual carry limits apply when disabled.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Global Carry Limit]
+															Section: [carryLimits]
+															SettingName: [limitAmountAllCraftingMaterials]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [2499]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [3]
+															PresetControlID: [lyingcraftingmaterialscapacity]
+															PresetValue: [(0, 3), (1, 1), (2, 6), (3, 40)]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllCraftingMaterials = 1]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>ON</b>.
+																							]
+															ControlDescription:	[
+																					How many whole crafting materials of each type the player may hold. Default is 3.
+																				]
+														}
+														{	ItemType: [Separator]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Rag]
+															Section: [carryLimits]
+															SettingName: [limitRag]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [2499]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [3]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllCraftingMaterials = 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																							]
+															ControlDescription:	[
+																					How many whole rag items the player may hold. Default is 3.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Binding]
+															Section: [carryLimits]
+															SettingName: [limitBinding]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [2499]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [3]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllCraftingMaterials = 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																							]
+															ControlDescription:	[
+																					How many whole binding items the player may hold. Default is 3.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Blade]
+															Section: [carryLimits]
+															SettingName: [limitBlade]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [2499]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [3]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllCraftingMaterials = 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																							]
+															ControlDescription:	[
+																					How many whole blade items the player may hold. Default is 3.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Alcohol]
+															Section: [carryLimits]
+															SettingName: [limitAlcohol]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [2499]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [3]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllCraftingMaterials = 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																							]
+															ControlDescription:	[
+																					How many whole alcohol items the player may hold. Default is 3.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Explosive]
+															Section: [carryLimits]
+															SettingName: [limitExplosive]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [2499]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [3]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllCraftingMaterials = 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																							]
+															ControlDescription:	[
+																					How many whole explosive items the player may hold. Default is 3.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Sugar]
+															Section: [carryLimits]
+															SettingName: [limitSugar]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [2499]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [3]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllCraftingMaterials = 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																							]
+															ControlDescription:	[
+																					How many whole sugar items the player may hold. Default is 3.
+																				]
+														}
+													}
+									}
+									{	ItemType: [Submenu]
+										SubmenuTitle: [MULTIPLIER RANGES]
+										Content:	{
+														{	ItemType: [Control]
+															ControlTitle: [Number of Ranges]
+															Section: [bands]
+															SettingName: [countCraftingMaterials]
+															ControlType: [Selector]
+															SelectorValues: ["Off" = 1, "2" = 2, "3" = 3, "4" = 4, "5" = 5, "6" = 6, "7" = 7, "8" = 8, "9" = 9, "10" = 10]
+															DefaultValue: [1]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlDescription:	[
+																					How many ranges crafting material pickups are divided into by the amount they hold. Each range has its own multiplier. Off uses one multiplier for every amount.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 1 Size]
+															Section: [bands]
+															SettingName: [band1SizeCraftingMaterials]
+															ControlType: [Slider]
+															SliderMinValue: [0.25]
+															SliderMaxValue: [100]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [0.25]
+															DefaultValue: [0.25]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countCraftingMaterials > 1]
+															ControlDescription:	[
+																					CONCAT("Range 1 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 1, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 2 Size]
+															Section: [bands]
+															SettingName: [band2SizeCraftingMaterials]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band1SizeCraftingMaterials)]
+															SliderMaxValue: [100]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [0.25]
+															DefaultValue: [0.5]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countCraftingMaterials > 2]
+															ControlDescription:	[
+																					CONCAT("Range 2 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 2, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 3 Size]
+															Section: [bands]
+															SettingName: [band3SizeCraftingMaterials]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band2SizeCraftingMaterials)]
+															SliderMaxValue: [100]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [0.25]
+															DefaultValue: [0.75]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countCraftingMaterials > 3]
+															ControlDescription:	[
+																					CONCAT("Range 3 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 3, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 4 Size]
+															Section: [bands]
+															SettingName: [band4SizeCraftingMaterials]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band3SizeCraftingMaterials)]
+															SliderMaxValue: [100]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [0.25]
+															DefaultValue: [1]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countCraftingMaterials > 4]
+															ControlDescription:	[
+																					CONCAT("Range 4 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 4, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 5 Size]
+															Section: [bands]
+															SettingName: [band5SizeCraftingMaterials]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band4SizeCraftingMaterials)]
+															SliderMaxValue: [100]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [0.25]
+															DefaultValue: [1.25]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countCraftingMaterials > 5]
+															ControlDescription:	[
+																					CONCAT("Range 5 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 5, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 6 Size]
+															Section: [bands]
+															SettingName: [band6SizeCraftingMaterials]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band5SizeCraftingMaterials)]
+															SliderMaxValue: [100]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [0.25]
+															DefaultValue: [1.5]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countCraftingMaterials > 6]
+															ControlDescription:	[
+																					CONCAT("Range 6 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 6, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 7 Size]
+															Section: [bands]
+															SettingName: [band7SizeCraftingMaterials]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band6SizeCraftingMaterials)]
+															SliderMaxValue: [100]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [0.25]
+															DefaultValue: [1.75]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countCraftingMaterials > 7]
+															ControlDescription:	[
+																					CONCAT("Range 7 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 7, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 8 Size]
+															Section: [bands]
+															SettingName: [band8SizeCraftingMaterials]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band7SizeCraftingMaterials)]
+															SliderMaxValue: [100]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [0.25]
+															DefaultValue: [2]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countCraftingMaterials > 8]
+															ControlDescription:	[
+																					CONCAT("Range 8 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 8, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 9 Size]
+															Section: [bands]
+															SettingName: [band9SizeCraftingMaterials]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band8SizeCraftingMaterials)]
+															SliderMaxValue: [100]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [0.25]
+															DefaultValue: [2.25]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countCraftingMaterials > 9]
+															ControlDescription:	[
+																					CONCAT("Range 9 covers crafting material pickups holding ", range("CraftingMaterials", 0.25, 9, "more than"), ".")
+																				]
+														}
+													}
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Presets]
+										Section: [multipliers]
+										ControlType: [Preset]
+										PresetID: [lyingcraftingmaterials]
+										PresetNames: ["Scarce", "Balanced", "Smuggler"]
+										PresetDefault: [Default]
+										PresetCustomText: [Custom]
+										ControlDescription:	[
+																Presets for players that prefer not to adjust lots of settings.
+																
+																Scarce: Pickups are randomised to have as little as 10% of the vanilla amount. All crafting material pickups will always have at least 0.25 items.
+																
+																Balanced: Pickups are randomised with up to double their vanilla amount. All crafting material pickups will always hold at least their vanilla amount.
+																
+																Smuggler: Pickups randomly hold up to 5 times their vanilla amount. All crafting material pickups will always hold at least their vanilla amount.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Randomise Pickup Sizes]
+										Section: [multipliers]
+										SettingName: [randomiseCraftingMaterials]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingcraftingmaterials]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDescription:	[
+																Apply randomisation to the multiplied amount. A crafting material whose multiplier is off is not randomised.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Global Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyAllCraftingMaterials]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingcraftingmaterials]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Global multiplier for crafting materials. Individual Multipliers apply when disabled.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandAllCraftingMaterials]
+										ControlType: [Selector]
+										SelectorCount: [bands.countCraftingMaterials]
+										SelectorLabel: [range("CraftingMaterials", 0.25, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllCraftingMaterials = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countCraftingMaterials > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandAllCraftingMaterials, "AllCraftingMaterials")]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingcraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlDependency: [multiplyAllCraftingMaterials = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What every crafting material pickup holding ", range("CraftingMaterials", 0.25, bandAllCraftingMaterials, "more than"), " is multiplied by. The result is rounded to the nearest quarter.")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 2 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band2AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingcraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 3 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band3AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingcraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 4 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band4AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingcraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 5 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band5AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingcraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 6 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band6AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingcraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 7 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band7AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingcraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 8 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band8AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingcraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 9 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band9AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingcraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countCraftingMaterials > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 10 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band10AllCraftingMaterials]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingcraftingmaterials]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countCraftingMaterials > 10]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Rag Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyRag]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a rag pickup holds. Off leaves every rag pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Rag Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandRag]
+										ControlType: [Selector]
+										SelectorCount: [bands.countCraftingMaterials]
+										SelectorLabel: [range("CraftingMaterials", 0.25, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyRag = 1 AND multiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Rag Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countCraftingMaterials > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Rag Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandRag, "Rag")]
+										DefaultValue: [1.0]
+										ControlDependency: [multiplyRag = 1 AND multiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Rag Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a rag pickup holding ", range("CraftingMaterials", 0.25, bandRag, "more than"), " is multiplied by. The result is rounded to the nearest quarter.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Binding Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyBinding]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a binding pickup holds. Off leaves every binding pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Binding Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandBinding]
+										ControlType: [Selector]
+										SelectorCount: [bands.countCraftingMaterials]
+										SelectorLabel: [range("CraftingMaterials", 0.25, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyBinding = 1 AND multiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Binding Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countCraftingMaterials > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Binding Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandBinding, "Binding")]
+										DefaultValue: [1.0]
+										ControlDependency: [multiplyBinding = 1 AND multiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Binding Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a binding pickup holding ", range("CraftingMaterials", 0.25, bandBinding, "more than"), " is multiplied by. The result is rounded to the nearest quarter.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Blade Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyBlade]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a blade pickup holds. Off leaves every blade pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Blade Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandBlade]
+										ControlType: [Selector]
+										SelectorCount: [bands.countCraftingMaterials]
+										SelectorLabel: [range("CraftingMaterials", 0.25, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyBlade = 1 AND multiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Blade Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countCraftingMaterials > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Blade Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandBlade, "Blade")]
+										DefaultValue: [1.0]
+										ControlDependency: [multiplyBlade = 1 AND multiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Blade Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a blade pickup holding ", range("CraftingMaterials", 0.25, bandBlade, "more than"), " is multiplied by. The result is rounded to the nearest quarter.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Alcohol Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyAlcohol]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what an alcohol pickup holds. Off leaves every alcohol pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Alcohol Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandAlcohol]
+										ControlType: [Selector]
+										SelectorCount: [bands.countCraftingMaterials]
+										SelectorLabel: [range("CraftingMaterials", 0.25, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAlcohol = 1 AND multiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Alcohol Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countCraftingMaterials > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Alcohol Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandAlcohol, "Alcohol")]
+										DefaultValue: [1.0]
+										ControlDependency: [multiplyAlcohol = 1 AND multiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Alcohol Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What an alcohol pickup holding ", range("CraftingMaterials", 0.25, bandAlcohol, "more than"), " is multiplied by. The result is rounded to the nearest quarter.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Explosive Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyExplosive]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what an explosive pickup holds. Off leaves every explosive pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Explosive Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandExplosive]
+										ControlType: [Selector]
+										SelectorCount: [bands.countCraftingMaterials]
+										SelectorLabel: [range("CraftingMaterials", 0.25, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyExplosive = 1 AND multiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Explosive Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countCraftingMaterials > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Explosive Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandExplosive, "Explosive")]
+										DefaultValue: [1.0]
+										ControlDependency: [multiplyExplosive = 1 AND multiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Explosive Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What an explosive pickup holding ", range("CraftingMaterials", 0.25, bandExplosive, "more than"), " is multiplied by. The result is rounded to the nearest quarter.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Sugar Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplySugar]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a sugar pickup holds. Off leaves every sugar pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Sugar Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandSugar]
+										ControlType: [Selector]
+										SelectorCount: [bands.countCraftingMaterials]
+										SelectorLabel: [range("CraftingMaterials", 0.25, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplySugar = 1 AND multiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Sugar Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countCraftingMaterials > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Sugar Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandSugar, "Sugar")]
+										DefaultValue: [1.0]
+										ControlDependency: [multiplySugar = 1 AND multiplyAllCraftingMaterials = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Sugar Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a sugar pickup holding ", range("CraftingMaterials", 0.25, bandSugar, "more than"), " is multiplied by. The result is rounded to the nearest quarter.")
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [AMMO]
+					Content:	{
+									{	ItemType: [Submenu]
+										SubmenuTitle: [CARRY CAPACITY]
+										Content:	{
+														{	ItemType: [Control]
+															ControlTitle: [Presets]
+															Section: [carryLimits]
+															ControlType: [Preset]
+															PresetID: [lyingammocapacity]
+															PresetNames: ["Light Traveller", "Balanced", "Smuggler"]
+															PresetDefault: [Default]
+															PresetCustomText: [Custom]
+															ControlDescription:	[
+																					Presets for players that prefer not to adjust lots of settings.
+																					
+																					Light Traveller: Only carry 3 extra rounds for each weapon.
+																					
+																					Balanced: Carry an extra clip for every weapon, and weapons have larger capacities.
+																					
+																					Smuggler: Carry up to 400 rounds for every weapon, and weapon capacities are set to maximum.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Enable Global Carry Limit]
+															Section: [carryLimits]
+															SettingName: [limitAllAmmo]
+															ControlType: [Toggle]
+															ToggleDisabledValue: ["OFF" = 0]
+															ToggleEnabledValue: ["ON" = 1]
+															DefaultValue: [0]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(0, 0), (1, 1), (2, 0), (3, 1)]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlDescription:	[
+																					Global carry limit for ammunition. Individual carry limits apply when disabled.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Global Carry Limit]
+															Section: [carryLimits]
+															SettingName: [limitAmountAllAmmo]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [100]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(0, 100), (1, 3), (3, 400)]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllAmmo = 1]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>ON</b>.
+																							]
+															ControlDescription:	[
+																					How much ammunition of all types the player may hold. Default is 100.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Change Weapon Capacities]
+															Section: [magazines]
+															SettingName: [changeMagazines]
+															ControlType: [Toggle]
+															ToggleDisabledValue: ["OFF" = 0]
+															ToggleEnabledValue: ["ON" = 1]
+															DefaultValue: [0]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(0, 0), (1, 0), (2, 1), (3, 1)]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlDescription:	[
+																					Sets each weapon's capacity (the shots it holds before requiring a reload) and what each level of its capacity upgrade adds. Off uses the game's default capacity.
+																				]
+														}
+														{	ItemType: [Separator]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [9mm Pistol Ammo]
+															Section: [carryLimits]
+															SettingName: [limitAmmo9mm]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [14]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(0, 14), (2, 28)]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllAmmo = 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																							]
+															ControlDescription:	[
+																					How much <b>9mm Pistol</b> ammo the player may hold. Default is 14.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [9mm Pistol Magazine]
+															Section: [magazines]
+															SettingName: [magazineT1xPistol9mm]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [6]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(2, 8), (3, 50)]
+															MarkAsModified: [True]
+															ControlDependency: [changeMagazines = 1]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																							]
+															ControlDescription:	[
+																					How many rounds in the <b>9mm Pistol</b> magazine, without a capacity upgrade. Default is 6.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [9mm Pistol Upgrade Capacity]
+															Section: [magazines]
+															SettingName: [magazineAddT1xPistol9mm]
+															ControlType: [Slider]
+															SliderMinValue: [0]
+															SliderMaxValue: [20]
+															SliderStepSize: [1]
+															DefaultValue: [2]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(2, 3), (3, 20)]
+															MarkAsModified: [True]
+															ControlDependency: [changeMagazines = 1]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																							]
+															ControlDescription:	[
+																					How many rounds each upgrade adds to the magazine (4 levels). Default is 2.
+																				]
+														}
+														{	ItemType: [Separator]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Pump Shotgun Shells]
+															Section: [carryLimits]
+															SettingName: [limitAmmoShotgun]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [10]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(0, 10), (2, 18)]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllAmmo = 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																							]
+															ControlDescription:	[
+																					How many <b>Pump Shotgun</b> shells the player may hold. Default is 10.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Pump Shotgun Magazine]
+															Section: [magazines]
+															SettingName: [magazineT1xShotgunPump]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [4]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(2, 5), (3, 50)]
+															MarkAsModified: [True]
+															ControlDependency: [changeMagazines = 1]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																							]
+															ControlDescription:	[
+																					How many shells in the <b>Pump Shotgun</b> tube magazine, without a capacity upgrade. Default is 4.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Pump Shotgun Upgrade Capacity]
+															Section: [magazines]
+															SettingName: [magazineAddT1xShotgunPump]
+															ControlType: [Slider]
+															SliderMinValue: [0]
+															SliderMaxValue: [20]
+															SliderStepSize: [1]
+															DefaultValue: [1]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(2, 2), (3, 20)]
+															MarkAsModified: [True]
+															ControlDependency: [changeMagazines = 1]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																							]
+															ControlDescription:	[
+																					How many shells each upgrade adds to the tube magazine (4 levels). Default is 1.
+																				]
+														}
+														{	ItemType: [Separator]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Hunting Rifle Ammo]
+															Section: [carryLimits]
+															SettingName: [limitAmmoRifle]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [6]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(0, 6), (2, 9)]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllAmmo = 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																							]
+															ControlDescription:	[
+																					How much <b>Hunting Rifle</b> ammo the player may hold. Default is 6.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Hunting Rifle Magazine]
+															Section: [magazines]
+															SettingName: [magazineT1xRifleBolt]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [1]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(2, 2), (3, 50)]
+															MarkAsModified: [True]
+															ControlDependency: [changeMagazines = 1]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																							]
+															ControlDescription:	[
+																					How many rounds the <b>Hunting Rifle</b> holds before a reload, without a capacity upgrade. Default is 1.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Hunting Rifle Upgrade Capacity]
+															Section: [magazines]
+															SettingName: [magazineAddT1xRifleBolt]
+															ControlType: [Slider]
+															SliderMinValue: [0]
+															SliderMaxValue: [20]
+															SliderStepSize: [1]
+															DefaultValue: [1]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(2, 2), (3, 20)]
+															MarkAsModified: [True]
+															ControlDependency: [changeMagazines = 1]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																							]
+															ControlDescription:	[
+																					How many rounds each upgrade adds to the magazine (2 levels). Default is 1.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Ellie's Hunting Rifle Magazine]
+															Section: [magazines]
+															SettingName: [magazineT1xRifleBoltM24]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [3]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(2, 4), (3, 50)]
+															MarkAsModified: [True]
+															ControlDependency: [changeMagazines = 1]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																							]
+															ControlDescription:	[
+																					How many rounds <b>Ellie's Hunting Rifle</b> holds before a reload. Default is 3.
+																				]
+														}
+														{	ItemType: [Separator]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Revolver Ammo]
+															Section: [carryLimits]
+															SettingName: [limitAmmoRevolver]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [12]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(0, 12), (2, 18)]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllAmmo = 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																							]
+															ControlDescription:	[
+																					How much <b>Revolver</b> ammo the player may hold. Default is 12.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Revolver Cylinder]
+															Section: [magazines]
+															SettingName: [magazineT1xPistolRevolver]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [6]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(2, 8), (3, 50)]
+															MarkAsModified: [True]
+															ControlDependency: [changeMagazines = 1]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																							]
+															ControlDescription:	[
+																					How many rounds in the <b>Revolver</b> cylinder. Default is 6.
+																				]
+														}
+														{	ItemType: [Separator]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Arrows]
+															Section: [carryLimits]
+															SettingName: [limitAmmoArrow]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [8]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(0, 8), (2, 10)]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllAmmo = 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																							]
+															ControlDescription:	[
+																					How many arrows the player may hold. Default is 8.
+																				]
+														}
+														{	ItemType: [Separator]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Flamethrower Fuel]
+															Section: [carryLimits]
+															SettingName: [limitAmmoFlamethrower]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [100]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(0, 100), (2, 200)]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllAmmo = 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																							]
+															ControlDescription:	[
+																					How much <b>Flamethrower</b> fuel the player may hold. Default is 100.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Flamethrower Fuel Tank]
+															Section: [magazines]
+															SettingName: [magazineT1xFlamethrower]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [100]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(2, 125), (3, 500)]
+															MarkAsModified: [True]
+															ControlDependency: [changeMagazines = 1]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																							]
+															ControlDescription:	[
+																					How much fuel the <b>Flamethrower</b> fuel tank holds. Default is 100.
+																				]
+														}
+														{	ItemType: [Separator]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Assault Rifle Ammo]
+															Section: [carryLimits]
+															SettingName: [limitAmmoAssaultRifle]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [60]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(0, 60), (2, 90)]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllAmmo = 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																							]
+															ControlDescription:	[
+																					How much <b>Assault Rifle</b> ammo the player may hold. Default is 60.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Assault Rifle Magazine]
+															Section: [magazines]
+															SettingName: [magazineT1xAssaultRifleAutomatic]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [30]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(2, 38), (3, 150)]
+															MarkAsModified: [True]
+															ControlDependency: [changeMagazines = 1]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																							]
+															ControlDescription:	[
+																					How many rounds in the <b>Assault Rifle</b> magazine. Default is 30.
+																				]
+														}
+														{	ItemType: [Separator]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Shorty Shells]
+															Section: [carryLimits]
+															SettingName: [limitAmmoShorty]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [4]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(0, 4), (2, 10)]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllAmmo = 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																							]
+															ControlDescription:	[
+																					How many <b>Shorty</b> shells the player may hold. Default is 4.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Shorty Magazine]
+															Section: [magazines]
+															SettingName: [magazineT1xPistolShotgun]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [2]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(2, 3), (3, 50)]
+															MarkAsModified: [True]
+															ControlDependency: [changeMagazines = 1]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																							]
+															ControlDescription:	[
+																					How many shells in the <b>Shorty</b> magazine, without a capacity upgrade. Default is 2.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Shorty Upgrade Capacity]
+															Section: [magazines]
+															SettingName: [magazineAddT1xPistolShotgun]
+															ControlType: [Slider]
+															SliderMinValue: [0]
+															SliderMaxValue: [20]
+															SliderStepSize: [1]
+															DefaultValue: [1]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(2, 2), (3, 20)]
+															MarkAsModified: [True]
+															ControlDependency: [changeMagazines = 1]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																							]
+															ControlDescription:	[
+																					How many shells each upgrade adds to the magazine (4 levels). Default is 1.
+																				]
+														}
+														{	ItemType: [Separator]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [El Diablo Ammo]
+															Section: [carryLimits]
+															SettingName: [limitAmmoElDiablo]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [6]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(0, 6), (2, 9)]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllAmmo = 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																							]
+															ControlDescription:	[
+																					How much <b>El Diablo</b> ammo the player may hold. Default is 6.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [El Diablo Cylinder]
+															Section: [magazines]
+															SettingName: [magazineT1xPistolUber]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [1]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(2, 2), (3, 50)]
+															MarkAsModified: [True]
+															ControlDependency: [changeMagazines = 1]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																							]
+															ControlDescription:	[
+																					How many rounds in the <b>El Diablo</b> cylinder, without a capacity upgrade. Default is 1.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [El Diablo Upgrade Capacity]
+															Section: [magazines]
+															SettingName: [magazineAddT1xPistolUber]
+															ControlType: [Slider]
+															SliderMinValue: [0]
+															SliderMaxValue: [20]
+															SliderStepSize: [1]
+															DefaultValue: [1]
+															PresetControlID: [lyingammocapacity]
+															PresetValue: [(2, 2), (3, 20)]
+															MarkAsModified: [True]
+															ControlDependency: [changeMagazines = 1]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Change Weapon Capacities</b> to <b>ON</b>.
+																							]
+															ControlDescription:	[
+																					How many rounds each upgrade adds to the cylinder (2 levels). Default is 1.
+																				]
+														}
+													}
+									}
+									{	ItemType: [Submenu]
+										SubmenuTitle: [MULTIPLIER RANGES]
+										Content:	{
+														{	ItemType: [Control]
+															ControlTitle: [Number of Ranges]
+															Section: [bands]
+															SettingName: [countAmmo]
+															ControlType: [Selector]
+															SelectorValues: ["Off" = 1, "2" = 2, "3" = 3, "4" = 4, "5" = 5, "6" = 6, "7" = 7, "8" = 8, "9" = 9, "10" = 10]
+															DefaultValue: [1]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlDescription:	[
+																					How many ranges ammunition pickups are divided into by the amount they hold. Each range has its own multiplier. Off uses one multiplier for every amount.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 1 Size]
+															Section: [bands]
+															SettingName: [band1SizeAmmo]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [500]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [1]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countAmmo > 1]
+															ControlDescription:	[
+																					CONCAT("Range 1 covers ammunition pickups holding ", range("Ammo", 1, 1, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 2 Size]
+															Section: [bands]
+															SettingName: [band2SizeAmmo]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band1SizeAmmo)]
+															SliderMaxValue: [500]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [2]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countAmmo > 2]
+															ControlDescription:	[
+																					CONCAT("Range 2 covers ammunition pickups holding ", range("Ammo", 1, 2, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 3 Size]
+															Section: [bands]
+															SettingName: [band3SizeAmmo]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band2SizeAmmo)]
+															SliderMaxValue: [500]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [3]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countAmmo > 3]
+															ControlDescription:	[
+																					CONCAT("Range 3 covers ammunition pickups holding ", range("Ammo", 1, 3, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 4 Size]
+															Section: [bands]
+															SettingName: [band4SizeAmmo]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band3SizeAmmo)]
+															SliderMaxValue: [500]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [4]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countAmmo > 4]
+															ControlDescription:	[
+																					CONCAT("Range 4 covers ammunition pickups holding ", range("Ammo", 1, 4, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 5 Size]
+															Section: [bands]
+															SettingName: [band5SizeAmmo]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band4SizeAmmo)]
+															SliderMaxValue: [500]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [5]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countAmmo > 5]
+															ControlDescription:	[
+																					CONCAT("Range 5 covers ammunition pickups holding ", range("Ammo", 1, 5, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 6 Size]
+															Section: [bands]
+															SettingName: [band6SizeAmmo]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band5SizeAmmo)]
+															SliderMaxValue: [500]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [6]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countAmmo > 6]
+															ControlDescription:	[
+																					CONCAT("Range 6 covers ammunition pickups holding ", range("Ammo", 1, 6, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 7 Size]
+															Section: [bands]
+															SettingName: [band7SizeAmmo]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band6SizeAmmo)]
+															SliderMaxValue: [500]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [7]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countAmmo > 7]
+															ControlDescription:	[
+																					CONCAT("Range 7 covers ammunition pickups holding ", range("Ammo", 1, 7, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 8 Size]
+															Section: [bands]
+															SettingName: [band8SizeAmmo]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band7SizeAmmo)]
+															SliderMaxValue: [500]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [8]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countAmmo > 8]
+															ControlDescription:	[
+																					CONCAT("Range 8 covers ammunition pickups holding ", range("Ammo", 1, 8, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 9 Size]
+															Section: [bands]
+															SettingName: [band9SizeAmmo]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band8SizeAmmo)]
+															SliderMaxValue: [500]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [9]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countAmmo > 9]
+															ControlDescription:	[
+																					CONCAT("Range 9 covers ammunition pickups holding ", range("Ammo", 1, 9, "more than"), ".")
+																				]
+														}
+													}
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Presets]
+										Section: [multipliers]
+										ControlType: [Preset]
+										PresetID: [lyingammo]
+										PresetNames: ["Scarce", "Balanced", "Smuggler"]
+										PresetDefault: [Default]
+										PresetCustomText: [Custom]
+										ControlDescription:	[
+																Presets for players that prefer not to adjust lots of settings.
+																
+																Scarce: Ammo pickups are randomised to have as little as 10% of the vanilla amount. All ammo pickups will always have at least 1 round.
+																
+																Balanced: Ammo pickups are randomised with up to double their vanilla amount. All ammo pickups will always hold at least their vanilla amount.
+																
+																Smuggler: Ammo pickups randomly hold up to 5 times their vanilla amount. All ammo pickups will always hold at least their vanilla amount.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Randomise Pickup Sizes]
+										Section: [multipliers]
+										SettingName: [randomiseAmmo]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingammo]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDescription:	[
+																Apply randomisation to the multiplied amount. Ammo whose multiplier is off is not randomised.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Global Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyAllAmmo]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingammo]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Global multiplier for ammunition. Individual Multipliers apply when disabled.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandAllAmmo]
+										ControlType: [Selector]
+										SelectorCount: [bands.countAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllAmmo = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandAllAmmo, "AllAmmo")]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlDependency: [multiplyAllAmmo = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What every ammunition pickup holding ", range("Ammo", 1, bandAllAmmo, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 2 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band2AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 3 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band3AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 4 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band4AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 5 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band5AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 6 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band6AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 7 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band7AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 8 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band8AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 9 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band9AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countAmmo > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 10 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band10AllAmmo]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingammo]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countAmmo > 10]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable 9mm Ammo Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyAmmo9mm]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a 9mm ammo pickup holds. Off leaves every 9mm ammo pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [9mm Ammo Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandAmmo9mm]
+										ControlType: [Selector]
+										SelectorCount: [bands.countAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAmmo9mm = 1 AND multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable 9mm Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [9mm Ammo Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandAmmo9mm, "Ammo9mm")]
+										DefaultValue: [1.0]
+										ControlDependency: [multiplyAmmo9mm = 1 AND multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable 9mm Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a 9mm ammo pickup holding ", range("Ammo", 1, bandAmmo9mm, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Shotgun Shells Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyAmmoShotgun]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a shotgun shells pickup holds. Off leaves every shotgun shells pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Shotgun Shells Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandAmmoShotgun]
+										ControlType: [Selector]
+										SelectorCount: [bands.countAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAmmoShotgun = 1 AND multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Shotgun Shells Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Shotgun Shells Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandAmmoShotgun, "AmmoShotgun")]
+										DefaultValue: [1.0]
+										ControlDependency: [multiplyAmmoShotgun = 1 AND multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Shotgun Shells Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a shotgun shells pickup holding ", range("Ammo", 1, bandAmmoShotgun, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Rifle Ammo Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyAmmoRifle]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a rifle ammo pickup holds. Off leaves every rifle ammo pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Rifle Ammo Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandAmmoRifle]
+										ControlType: [Selector]
+										SelectorCount: [bands.countAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAmmoRifle = 1 AND multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Rifle Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Rifle Ammo Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandAmmoRifle, "AmmoRifle")]
+										DefaultValue: [1.0]
+										ControlDependency: [multiplyAmmoRifle = 1 AND multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Rifle Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a rifle ammo pickup holding ", range("Ammo", 1, bandAmmoRifle, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Revolver Ammo Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyAmmoRevolver]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a revolver ammo pickup holds. Off leaves every revolver ammo pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Revolver Ammo Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandAmmoRevolver]
+										ControlType: [Selector]
+										SelectorCount: [bands.countAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAmmoRevolver = 1 AND multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Revolver Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Revolver Ammo Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandAmmoRevolver, "AmmoRevolver")]
+										DefaultValue: [1.0]
+										ControlDependency: [multiplyAmmoRevolver = 1 AND multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Revolver Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a revolver ammo pickup holding ", range("Ammo", 1, bandAmmoRevolver, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Arrows Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyAmmoArrow]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what an arrows pickup holds. Off leaves every arrows pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Arrows Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandAmmoArrow]
+										ControlType: [Selector]
+										SelectorCount: [bands.countAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAmmoArrow = 1 AND multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Arrows Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Arrows Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandAmmoArrow, "AmmoArrow")]
+										DefaultValue: [1.0]
+										ControlDependency: [multiplyAmmoArrow = 1 AND multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Arrows Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What an arrows pickup holding ", range("Ammo", 1, bandAmmoArrow, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Flamethrower Fuel Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyAmmoFlamethrower]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a flamethrower fuel pickup holds. Off leaves every flamethrower fuel pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Flamethrower Fuel Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandAmmoFlamethrower]
+										ControlType: [Selector]
+										SelectorCount: [bands.countAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAmmoFlamethrower = 1 AND multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Flamethrower Fuel Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Flamethrower Fuel Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandAmmoFlamethrower, "AmmoFlamethrower")]
+										DefaultValue: [1.0]
+										ControlDependency: [multiplyAmmoFlamethrower = 1 AND multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Flamethrower Fuel Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a flamethrower fuel pickup holding ", range("Ammo", 1, bandAmmoFlamethrower, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Assault Rifle Ammo Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyAmmoAssaultRifle]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what an assault rifle ammo pickup holds. Off leaves every assault rifle ammo pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Assault Rifle Ammo Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandAmmoAssaultRifle]
+										ControlType: [Selector]
+										SelectorCount: [bands.countAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAmmoAssaultRifle = 1 AND multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Assault Rifle Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Assault Rifle Ammo Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandAmmoAssaultRifle, "AmmoAssaultRifle")]
+										DefaultValue: [1.0]
+										ControlDependency: [multiplyAmmoAssaultRifle = 1 AND multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Assault Rifle Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What an assault rifle ammo pickup holding ", range("Ammo", 1, bandAmmoAssaultRifle, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Shorty Shells Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyAmmoShorty]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a shorty shells pickup holds. Off leaves every shorty shells pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Shorty Shells Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandAmmoShorty]
+										ControlType: [Selector]
+										SelectorCount: [bands.countAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAmmoShorty = 1 AND multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Shorty Shells Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Shorty Shells Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandAmmoShorty, "AmmoShorty")]
+										DefaultValue: [1.0]
+										ControlDependency: [multiplyAmmoShorty = 1 AND multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Shorty Shells Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a shorty shells pickup holding ", range("Ammo", 1, bandAmmoShorty, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable El Diablo Ammo Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyAmmoElDiablo]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what an el diablo ammo pickup holds. Off leaves every el diablo ammo pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [El Diablo Ammo Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandAmmoElDiablo]
+										ControlType: [Selector]
+										SelectorCount: [bands.countAmmo]
+										SelectorLabel: [range("Ammo", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAmmoElDiablo = 1 AND multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable El Diablo Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countAmmo > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [El Diablo Ammo Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandAmmoElDiablo, "AmmoElDiablo")]
+										DefaultValue: [1.0]
+										ControlDependency: [multiplyAmmoElDiablo = 1 AND multiplyAllAmmo = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable El Diablo Ammo Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What an el diablo ammo pickup holding ", range("Ammo", 1, bandAmmoElDiablo, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [ITEMS]
+					Content:	{
+									{	ItemType: [Submenu]
+										SubmenuTitle: [CARRY CAPACITY]
+										Content:	{
+														{	ItemType: [Control]
+															ControlTitle: [Presets]
+															Section: [carryLimits]
+															ControlType: [Preset]
+															PresetID: [lyingitemscapacity]
+															PresetNames: ["Light Traveller", "Balanced", "Smuggler"]
+															PresetDefault: [Default]
+															PresetCustomText: [Custom]
+															ControlDescription:	[
+																					Presets for players that prefer not to adjust lots of settings.
+																					
+																					Light Traveller: Only carry 1 of each item.
+																					
+																					Balanced: Item carry limits are doubled.
+																					
+																					Smuggler: Hold up to 100 of any item.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Enable Global Carry Limit]
+															Section: [carryLimits]
+															SettingName: [limitAllItems]
+															ControlType: [Toggle]
+															ToggleDisabledValue: ["OFF" = 0]
+															ToggleEnabledValue: ["ON" = 1]
+															DefaultValue: [0]
+															PresetControlID: [lyingitemscapacity]
+															PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlDescription:	[
+																					Global carry limit for items. Individual carry limits apply when disabled.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Global Carry Limit]
+															Section: [carryLimits]
+															SettingName: [limitAmountAllItems]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [3]
+															PresetControlID: [lyingitemscapacity]
+															PresetValue: [(0, 3), (1, 1), (2, 6), (3, 100)]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllItems = 1]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>ON</b>.
+																							]
+															ControlDescription:	[
+																					How many items of each type the player may hold. Default is 3.
+																				]
+														}
+														{	ItemType: [Separator]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Health Kit]
+															Section: [carryLimits]
+															SettingName: [limitHealthKit]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [3]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllItems = 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																							]
+															ControlDescription:	[
+																					How many health kit the player may hold. Default is 3.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Molotov]
+															Section: [carryLimits]
+															SettingName: [limitMolotov]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [3]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllItems = 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																							]
+															ControlDescription:	[
+																					How many molotov the player may hold. Default is 3.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Nail Bomb]
+															Section: [carryLimits]
+															SettingName: [limitNailBomb]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [3]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllItems = 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																							]
+															ControlDescription:	[
+																					How many nail bomb the player may hold. Default is 3.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Smoke Bomb]
+															Section: [carryLimits]
+															SettingName: [limitSmokeBomb]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [3]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllItems = 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																							]
+															ControlDescription:	[
+																					How many smoke bomb the player may hold. Default is 3.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Shiv]
+															Section: [carryLimits]
+															SettingName: [limitShiv]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [9999]
+															SliderStepSize: [(1,50), (10,100), (20,200), (50,1000), (100,9999)]
+															DefaultValue: [3]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllItems = 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																							]
+															ControlDescription:	[
+																					How many shiv the player may hold. Default is 3.
+																				]
+														}
+													}
+									}
+									{	ItemType: [Submenu]
+										SubmenuTitle: [MULTIPLIER RANGES]
+										Content:	{
+														{	ItemType: [Control]
+															ControlTitle: [Number of Ranges]
+															Section: [bands]
+															SettingName: [countItems]
+															ControlType: [Selector]
+															SelectorValues: ["Off" = 1, "2" = 2, "3" = 3, "4" = 4, "5" = 5, "6" = 6, "7" = 7, "8" = 8, "9" = 9, "10" = 10]
+															DefaultValue: [1]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlDescription:	[
+																					How many ranges item pickups are divided into by the amount they hold. Each range has its own multiplier. Off uses one multiplier for every amount.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 1 Size]
+															Section: [bands]
+															SettingName: [band1SizeItems]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [100]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [1]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countItems > 1]
+															ControlDescription:	[
+																					CONCAT("Range 1 covers item pickups holding ", range("Items", 1, 1, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 2 Size]
+															Section: [bands]
+															SettingName: [band2SizeItems]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band1SizeItems)]
+															SliderMaxValue: [100]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [2]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countItems > 2]
+															ControlDescription:	[
+																					CONCAT("Range 2 covers item pickups holding ", range("Items", 1, 2, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 3 Size]
+															Section: [bands]
+															SettingName: [band3SizeItems]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band2SizeItems)]
+															SliderMaxValue: [100]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [3]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countItems > 3]
+															ControlDescription:	[
+																					CONCAT("Range 3 covers item pickups holding ", range("Items", 1, 3, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 4 Size]
+															Section: [bands]
+															SettingName: [band4SizeItems]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band3SizeItems)]
+															SliderMaxValue: [100]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [4]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countItems > 4]
+															ControlDescription:	[
+																					CONCAT("Range 4 covers item pickups holding ", range("Items", 1, 4, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 5 Size]
+															Section: [bands]
+															SettingName: [band5SizeItems]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band4SizeItems)]
+															SliderMaxValue: [100]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [5]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countItems > 5]
+															ControlDescription:	[
+																					CONCAT("Range 5 covers item pickups holding ", range("Items", 1, 5, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 6 Size]
+															Section: [bands]
+															SettingName: [band6SizeItems]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band5SizeItems)]
+															SliderMaxValue: [100]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [6]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countItems > 6]
+															ControlDescription:	[
+																					CONCAT("Range 6 covers item pickups holding ", range("Items", 1, 6, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 7 Size]
+															Section: [bands]
+															SettingName: [band7SizeItems]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band6SizeItems)]
+															SliderMaxValue: [100]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [7]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countItems > 7]
+															ControlDescription:	[
+																					CONCAT("Range 7 covers item pickups holding ", range("Items", 1, 7, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 8 Size]
+															Section: [bands]
+															SettingName: [band8SizeItems]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band7SizeItems)]
+															SliderMaxValue: [100]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [8]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countItems > 8]
+															ControlDescription:	[
+																					CONCAT("Range 8 covers item pickups holding ", range("Items", 1, 8, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 9 Size]
+															Section: [bands]
+															SettingName: [band9SizeItems]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band8SizeItems)]
+															SliderMaxValue: [100]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [9]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countItems > 9]
+															ControlDescription:	[
+																					CONCAT("Range 9 covers item pickups holding ", range("Items", 1, 9, "more than"), ".")
+																				]
+														}
+													}
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Presets]
+										Section: [multipliers]
+										ControlType: [Preset]
+										PresetID: [lyingitems]
+										PresetNames: ["Scarce", "Balanced", "Smuggler"]
+										PresetDefault: [Default]
+										PresetCustomText: [Custom]
+										ControlDescription:	[
+																Presets for players that prefer not to adjust lots of settings.
+																
+																Scarce: Item pickups are randomised to have as little as 10% of the vanilla amount. All item pickups will always have at least 1 item.
+																
+																Balanced: Item pickups are randomised with up to double their vanilla amount. All item pickups will always hold at least their vanilla amount.
+																
+																Smuggler: Item pickups randomly hold up to 5 times their vanilla amount. All item pickups will always hold at least their vanilla amount.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Randomise Pickup Sizes]
+										Section: [multipliers]
+										SettingName: [randomiseItems]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingitems]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDescription:	[
+																Apply randomisation to the multiplied amount. An item whose multiplier is off is not randomised.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Global Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyAllItems]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingitems]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Global multiplier for items. Individual Multipliers apply when disabled.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandAllItems]
+										ControlType: [Selector]
+										SelectorCount: [bands.countItems]
+										SelectorLabel: [range("Items", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllItems = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countItems > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandAllItems, "AllItems")]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlDependency: [multiplyAllItems = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What every item pickup holding ", range("Items", 1, bandAllItems, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 2 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band2AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 3 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band3AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 4 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band4AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 5 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band5AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 6 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band6AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 7 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band7AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 8 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band8AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 9 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band9AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countItems > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 10 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band10AllItems]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingitems]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countItems > 10]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Health Kit Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyHealthKit]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a health kit pickup holds. Off leaves every health kit pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Health Kit Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandHealthKit]
+										ControlType: [Selector]
+										SelectorCount: [bands.countItems]
+										SelectorLabel: [range("Items", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyHealthKit = 1 AND multiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Health Kit Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countItems > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Health Kit Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandHealthKit, "HealthKit")]
+										DefaultValue: [1.0]
+										ControlDependency: [multiplyHealthKit = 1 AND multiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Health Kit Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a health kit pickup holding ", range("Items", 1, bandHealthKit, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Molotov Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyMolotov]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a molotov pickup holds. Off leaves every molotov pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Molotov Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandMolotov]
+										ControlType: [Selector]
+										SelectorCount: [bands.countItems]
+										SelectorLabel: [range("Items", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyMolotov = 1 AND multiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Molotov Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countItems > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Molotov Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandMolotov, "Molotov")]
+										DefaultValue: [1.0]
+										ControlDependency: [multiplyMolotov = 1 AND multiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Molotov Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a molotov pickup holding ", range("Items", 1, bandMolotov, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Nail Bomb Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyNailBomb]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a nail bomb pickup holds. Off leaves every nail bomb pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Nail Bomb Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandNailBomb]
+										ControlType: [Selector]
+										SelectorCount: [bands.countItems]
+										SelectorLabel: [range("Items", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyNailBomb = 1 AND multiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Nail Bomb Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countItems > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Nail Bomb Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandNailBomb, "NailBomb")]
+										DefaultValue: [1.0]
+										ControlDependency: [multiplyNailBomb = 1 AND multiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Nail Bomb Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a nail bomb pickup holding ", range("Items", 1, bandNailBomb, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Smoke Bomb Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplySmokeBomb]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a smoke bomb pickup holds. Off leaves every smoke bomb pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Smoke Bomb Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandSmokeBomb]
+										ControlType: [Selector]
+										SelectorCount: [bands.countItems]
+										SelectorLabel: [range("Items", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplySmokeBomb = 1 AND multiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Smoke Bomb Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countItems > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Smoke Bomb Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandSmokeBomb, "SmokeBomb")]
+										DefaultValue: [1.0]
+										ControlDependency: [multiplySmokeBomb = 1 AND multiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Smoke Bomb Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a smoke bomb pickup holding ", range("Items", 1, bandSmokeBomb, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Shiv Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyShiv]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a shiv pickup holds. Off leaves every shiv pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Shiv Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandShiv]
+										ControlType: [Selector]
+										SelectorCount: [bands.countItems]
+										SelectorLabel: [range("Items", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyShiv = 1 AND multiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Shiv Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countItems > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Shiv Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandShiv, "Shiv")]
+										DefaultValue: [1.0]
+										ControlDependency: [multiplyShiv = 1 AND multiplyAllItems = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Shiv Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a shiv pickup holding ", range("Items", 1, bandShiv, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [PARTS AND SUPPLEMENTS]
+					Content:	{
+									{	ItemType: [Submenu]
+										SubmenuTitle: [CARRY CAPACITY]
+										Content:	{
+														{	ItemType: [Control]
+															ControlTitle: [Presets]
+															Section: [carryLimits]
+															ControlType: [Preset]
+															PresetID: [lyingpartsandsupplementscapacity]
+															PresetNames: ["Light Traveller", "Grounded", "Unlimited"]
+															PresetDefault: [Default]
+															PresetCustomText: [Custom]
+															ControlDescription:	[
+																					Presets for players that prefer not to adjust lots of settings.
+																					
+																					Light Traveller: Only carry up to 100 parts or supplements.
+																					
+																					Grounded: Carry up to 300 parts and 200 supplements.
+																					
+																					Unlimited: No limit on how much you can carry.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Enable Global Carry Limit]
+															Section: [carryLimits]
+															SettingName: [limitAllPartsAndSupplements]
+															ControlType: [Toggle]
+															ToggleDisabledValue: ["OFF" = 0]
+															ToggleEnabledValue: ["ON" = 1]
+															DefaultValue: [0]
+															PresetControlID: [lyingpartsandsupplementscapacity]
+															PresetValue: [(0, 0), (1, 1), (2, 0), (3, 0)]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlDescription:	[
+																					Global carry limit for parts and supplements. Individual carry limits apply when disabled.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Global Carry Limit]
+															Section: [carryLimits]
+															SettingName: [limitAmountAllPartsAndSupplements]
+															ControlType: [Slider]
+															SliderMinValue: [99]
+															SliderMaxValue: [9999]
+															SliderStepSize: [99]
+															DefaultValue: [9999]
+															PresetControlID: [lyingpartsandsupplementscapacity]
+															PresetValue: [(0, 9999), (1, 100), (3, 9999)]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllPartsAndSupplements = 1]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>ON</b>.
+																							]
+															ControlDescription:	[
+																					How many parts, and how many supplements, the player may hold. Default is 9999.
+																				]
+														}
+														{	ItemType: [Separator]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Parts]
+															Section: [carryLimits]
+															SettingName: [limitParts]
+															ControlType: [Slider]
+															SliderMinValue: [99]
+															SliderMaxValue: [9999]
+															SliderStepSize: [99]
+															DefaultValue: [9999]
+															PresetControlID: [lyingpartsandsupplementscapacity]
+															PresetValue: [(0, 9999), (2, 300), (3, 9999)]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllPartsAndSupplements = 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																							]
+															ControlDescription:	[
+																					How many parts the player may hold. Default is 9999. 9999 is the game's way of saying there is no limit.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Supplements]
+															Section: [carryLimits]
+															SettingName: [limitSupplements]
+															ControlType: [Slider]
+															SliderMinValue: [99]
+															SliderMaxValue: [9999]
+															SliderStepSize: [99]
+															DefaultValue: [9999]
+															PresetControlID: [lyingpartsandsupplementscapacity]
+															PresetValue: [(0, 9999), (2, 200), (3, 9999)]
+															MarkAsModified: [True]
+															ControlDependency: [limitAllPartsAndSupplements = 0]
+															ControlDependencyDescription:	[
+																								To modify this setting, set <b>Enable Global Carry Limit</b> to <b>OFF</b>.
+																							]
+															ControlDescription:	[
+																					How many supplements the player may hold. Default is 9999. 9999 is the game's way of saying there is no limit.
+																				]
+														}
+													}
+									}
+									{	ItemType: [Submenu]
+										SubmenuTitle: [MULTIPLIER RANGES]
+										Content:	{
+														{	ItemType: [Control]
+															ControlTitle: [Number of Ranges]
+															Section: [bands]
+															SettingName: [countPartsAndSupplements]
+															ControlType: [Selector]
+															SelectorValues: ["Off" = 1, "2" = 2, "3" = 3, "4" = 4, "5" = 5, "6" = 6, "7" = 7, "8" = 8, "9" = 9, "10" = 10]
+															DefaultValue: [1]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlDescription:	[
+																					How many ranges parts or supplements pickups are divided into by the amount they hold. Each range has its own multiplier. Off uses one multiplier for every amount.
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 1 Size]
+															Section: [bands]
+															SettingName: [band1SizePartsAndSupplements]
+															ControlType: [Slider]
+															SliderMinValue: [1]
+															SliderMaxValue: [2500]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [1]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countPartsAndSupplements > 1]
+															ControlDescription:	[
+																					CONCAT("Range 1 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 1, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 2 Size]
+															Section: [bands]
+															SettingName: [band2SizePartsAndSupplements]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band1SizePartsAndSupplements)]
+															SliderMaxValue: [2500]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [2]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countPartsAndSupplements > 2]
+															ControlDescription:	[
+																					CONCAT("Range 2 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 2, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 3 Size]
+															Section: [bands]
+															SettingName: [band3SizePartsAndSupplements]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band2SizePartsAndSupplements)]
+															SliderMaxValue: [2500]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [3]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countPartsAndSupplements > 3]
+															ControlDescription:	[
+																					CONCAT("Range 3 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 3, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 4 Size]
+															Section: [bands]
+															SettingName: [band4SizePartsAndSupplements]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band3SizePartsAndSupplements)]
+															SliderMaxValue: [2500]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [4]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countPartsAndSupplements > 4]
+															ControlDescription:	[
+																					CONCAT("Range 4 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 4, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 5 Size]
+															Section: [bands]
+															SettingName: [band5SizePartsAndSupplements]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band4SizePartsAndSupplements)]
+															SliderMaxValue: [2500]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [5]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countPartsAndSupplements > 5]
+															ControlDescription:	[
+																					CONCAT("Range 5 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 5, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 6 Size]
+															Section: [bands]
+															SettingName: [band6SizePartsAndSupplements]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band5SizePartsAndSupplements)]
+															SliderMaxValue: [2500]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [6]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countPartsAndSupplements > 6]
+															ControlDescription:	[
+																					CONCAT("Range 6 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 6, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 7 Size]
+															Section: [bands]
+															SettingName: [band7SizePartsAndSupplements]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band6SizePartsAndSupplements)]
+															SliderMaxValue: [2500]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [7]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countPartsAndSupplements > 7]
+															ControlDescription:	[
+																					CONCAT("Range 7 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 7, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 8 Size]
+															Section: [bands]
+															SettingName: [band8SizePartsAndSupplements]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band7SizePartsAndSupplements)]
+															SliderMaxValue: [2500]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [8]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countPartsAndSupplements > 8]
+															ControlDescription:	[
+																					CONCAT("Range 8 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 8, "more than"), ".")
+																				]
+														}
+														{	ItemType: [Control]
+															ControlTitle: [Range 9 Size]
+															Section: [bands]
+															SettingName: [band9SizePartsAndSupplements]
+															ControlType: [Slider]
+															SliderMinValue: [STEPUP(bands.band8SizePartsAndSupplements)]
+															SliderMaxValue: [2500]
+															SliderStepSize: [Logarithmic]
+															SliderSmallestStep: [1]
+															DefaultValue: [9]
+															MarkAsModified: [True]
+															ControlDependency: []
+															ControlVisibility: [bands.countPartsAndSupplements > 9]
+															ControlDescription:	[
+																					CONCAT("Range 9 covers parts or supplements pickups holding ", range("PartsAndSupplements", 1, 9, "more than"), ".")
+																				]
+														}
+													}
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Presets]
+										Section: [multipliers]
+										ControlType: [Preset]
+										PresetID: [lyingpartsandsupplements]
+										PresetNames: ["Scarce", "Balanced", "Smuggler"]
+										PresetDefault: [Default]
+										PresetCustomText: [Custom]
+										ControlDescription:	[
+																Presets for players that prefer not to adjust lots of settings.
+																
+																Scarce: Supplement and part pickups are randomised to have as little as 10% of the vanilla amount. All supplement and part pickups will always have at least 1 pill/part.
+																
+																Balanced: Supplement and part pickups are randomised with up to double their vanilla amount. All supplement and part pickups will always hold at least their vanilla amount.
+																
+																Smuggler: Supplement and part pickups randomly hold up to 5 times their vanilla amount. All supplement and part pickups will always hold at least their vanilla amount.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Randomise Pickup Sizes]
+										Section: [multipliers]
+										SettingName: [randomisePartsAndSupplements]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingpartsandsupplements]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDescription:	[
+																Apply randomisation to the multiplied amount. Parts or supplements whose multiplier is off are not randomised.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Global Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyAllPartsAndSupplements]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										PresetControlID: [lyingpartsandsupplements]
+										PresetValue: [(0, 0), (1, 1), (2, 1), (3, 1)]
+										MarkAsModified: [True]
+										ControlDependency: []
+										ControlDescription:	[
+																Global multiplier for parts and supplements. Individual Multipliers apply when disabled.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandAllPartsAndSupplements]
+										ControlType: [Selector]
+										SelectorCount: [bands.countPartsAndSupplements]
+										SelectorLabel: [range("PartsAndSupplements", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllPartsAndSupplements = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countPartsAndSupplements > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandAllPartsAndSupplements, "AllPartsAndSupplements")]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingpartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlDependency: [multiplyAllPartsAndSupplements = 1]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What every parts or supplements pickup holding ", range("PartsAndSupplements", 1, bandAllPartsAndSupplements, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 2 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band2AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingpartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 3 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band3AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingpartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 4 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band4AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingpartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 5 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band5AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingpartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 6 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band6AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingpartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 7 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band7AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingpartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 8 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band8AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingpartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 9 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band9AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingpartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countPartsAndSupplements > 10]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Range 10 Global Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										SettingName: [band10AllPartsAndSupplements]
+										DefaultValue: [1.0]
+										PresetControlID: [lyingpartsandsupplements]
+										PresetValue: [(0, 1.0), (1, 0.1), (2, 2.0), (3, 5.0)]
+										ControlVisibility: [bands.countPartsAndSupplements > 10]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Parts Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplyParts]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllPartsAndSupplements = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a parts pickup holds. Off leaves every parts pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Parts Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandParts]
+										ControlType: [Selector]
+										SelectorCount: [bands.countPartsAndSupplements]
+										SelectorLabel: [range("PartsAndSupplements", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyParts = 1 AND multiplyAllPartsAndSupplements = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Parts Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countPartsAndSupplements > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Parts Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandParts, "Parts")]
+										DefaultValue: [1.0]
+										ControlDependency: [multiplyParts = 1 AND multiplyAllPartsAndSupplements = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Parts Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a parts pickup holding ", range("PartsAndSupplements", 1, bandParts, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+									{	ItemType: [Separator]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Enable Supplements Multiplier]
+										Section: [multipliers]
+										SettingName: [multiplySupplements]
+										ControlType: [Toggle]
+										ToggleDisabledValue: ["OFF" = 0]
+										ToggleEnabledValue: ["ON" = 1]
+										DefaultValue: [0]
+										MarkAsModified: [True]
+										ControlDependency: [multiplyAllPartsAndSupplements = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b>.
+																		]
+										ControlDescription:	[
+																Multiplies what a supplements pickup holds. Off leaves every supplements pickup as the game placed it.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Supplements Multiplier Range]
+										Section: [multipliers]
+										SettingName: [bandSupplements]
+										ControlType: [Selector]
+										SelectorCount: [bands.countPartsAndSupplements]
+										SelectorLabel: [range("PartsAndSupplements", 1, OPTION, "above")]
+										DefaultValue: [1]
+										MarkAsModified: [True]
+										ControlDependency: [multiplySupplements = 1 AND multiplyAllPartsAndSupplements = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Supplements Multiplier</b> to <b>ON</b>.
+																		]
+										ControlVisibility: [bands.countPartsAndSupplements > 1]
+										ControlDescription:	[
+																Chooses which band the multiplier below edits. A pickup is multiplied by the band its own amount falls in, so a small pickup and a large one are multiplied differently.
+															]
+									}
+									{	ItemType: [Control]
+										ControlTitle: [Supplements Multiplier]
+										Section: [multipliers]
+										ControlType: [Slider]
+										SliderMinValue: [0.1]
+										SliderMaxValue: [100]
+										SliderStepSize: [(0.1,5),(0.5,10),(1,20),(5,50),(10,100)]
+										MarkAsModified: [True]
+										SettingName: [CONCAT("band", bandSupplements, "Supplements")]
+										DefaultValue: [1.0]
+										ControlDependency: [multiplySupplements = 1 AND multiplyAllPartsAndSupplements = 0]
+										ControlDependencyDescription:	[
+																			To modify this setting, set <b>Enable Global Multiplier</b> to <b>OFF</b> and <b>Enable Supplements Multiplier</b> to <b>ON</b>.
+																		]
+										ControlDescription:	[
+																CONCAT("What a supplements pickup holding ", range("PartsAndSupplements", 1, bandSupplements, "more than"), " is multiplied by. The result is rounded to the nearest whole number.")
+															]
+									}
+								}
+				}
+			}

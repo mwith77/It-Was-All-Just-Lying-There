@@ -1,0 +1,89 @@
+DefineMenuPage: [IT WAS ALL JUST LYING THERE]
+PageType: [Overlay]
+ConfigurationFile: [It Was All Just Lying There\it_was_all_just_lying_there.ini]
+Content:	{
+				{	ItemType: [Submenu]
+					SubmenuTitle: [CRAFTING MATERIALS]
+					PageType: [Fullscreen-With-Tabs]
+					Content:	{
+									{	ItemType: [Tab]
+										TabTitle: [ELLIE]
+										TabContentFile: [it_was_all_just_lying_there_ellie.menupage]
+										TabContentBlock: [crafting-materials]
+									}
+									{	ItemType: [Tab]
+										TabTitle: [ABBY]
+										TabContentFile: [it_was_all_just_lying_there_abby.menupage]
+										TabContentBlock: [crafting-materials]
+									}
+									{	ItemType: [Tab]
+										TabTitle: [NO RETURN]
+										TabContentFile: [it_was_all_just_lying_there_no_return.menupage]
+										TabContentBlock: [crafting-materials]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [AMMO]
+					PageType: [Fullscreen-With-Tabs]
+					Content:	{
+									{	ItemType: [Tab]
+										TabTitle: [ELLIE]
+										TabContentFile: [it_was_all_just_lying_there_ellie.menupage]
+										TabContentBlock: [ammo]
+									}
+									{	ItemType: [Tab]
+										TabTitle: [ABBY]
+										TabContentFile: [it_was_all_just_lying_there_abby.menupage]
+										TabContentBlock: [ammo]
+									}
+									{	ItemType: [Tab]
+										TabTitle: [NO RETURN]
+										TabContentFile: [it_was_all_just_lying_there_no_return.menupage]
+										TabContentBlock: [ammo]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [ITEMS]
+					PageType: [Fullscreen-With-Tabs]
+					Content:	{
+									{	ItemType: [Tab]
+										TabTitle: [ELLIE]
+										TabContentFile: [it_was_all_just_lying_there_ellie.menupage]
+										TabContentBlock: [items]
+									}
+									{	ItemType: [Tab]
+										TabTitle: [ABBY]
+										TabContentFile: [it_was_all_just_lying_there_abby.menupage]
+										TabContentBlock: [items]
+									}
+									{	ItemType: [Tab]
+										TabTitle: [NO RETURN]
+										TabContentFile: [it_was_all_just_lying_there_no_return.menupage]
+										TabContentBlock: [items]
+									}
+								}
+				}
+				{	ItemType: [Submenu]
+					SubmenuTitle: [PARTS AND SUPPLEMENTS]
+					PageType: [Fullscreen-With-Tabs]
+					Content:	{
+									{	ItemType: [Tab]
+										TabTitle: [ELLIE]
+										TabContentFile: [it_was_all_just_lying_there_ellie.menupage]
+										TabContentBlock: [parts-and-supplements]
+									}
+									{	ItemType: [Tab]
+										TabTitle: [ABBY]
+										TabContentFile: [it_was_all_just_lying_there_abby.menupage]
+										TabContentBlock: [parts-and-supplements]
+									}
+									{	ItemType: [Tab]
+										TabTitle: [NO RETURN]
+										TabContentFile: [it_was_all_just_lying_there_no_return.menupage]
+										TabContentBlock: [parts-and-supplements]
+									}
+								}
+				}
+			}
